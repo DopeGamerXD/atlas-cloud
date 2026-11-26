@@ -241,6 +241,9 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 
+    def do_HEAD(self):
+        self._set_headers("text/html")
+
     def do_OPTIONS(self):
         self.send_response(200)
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -290,10 +293,13 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
             self.send_error(404, "Endpoint Not Found")
 
     def log_message(self, format, *args):
-        # Suppress noisy healthcheck logs
-        if "GET /health" in args[0] or "GET /api/status" in args[0]:
-            return
-        super().log_message(format, *args)
+        try:
+            msg = format % args
+            if "GET /health" in msg or "GET /api/status" in msg or "HEAD /" in msg:
+                return
+            super().log_message(format, *args)
+        except Exception:
+            pass
 
 def main():
     port = int(os.environ.get("PORT", 8080))
