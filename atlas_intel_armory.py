@@ -6,7 +6,6 @@ Incorporates:
 2. Tactical OSINT & Digital Footprint Scanner (Sherlock architecture)
 3. Executive Contract & Clause Risk Detective (Unstructured architecture)
 4. Personal Wealth & Burn Rate Ledger (Maybe Finance architecture)
-5. Offline Whisper Audio Architecture
 """
 
 import sys
@@ -14,20 +13,21 @@ import os
 import re
 import json
 import sqlite3
-import subprocess
+import urllib.request
+import urllib.error
 from datetime import datetime
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
-DB_PATH = Path("/data/user/0/ai.antigem/files/home/projects/jarvis/jarvis_memory.db")
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "jarvis_memory.db"
 
 # ==============================================================================
-# 1. FINANCIAL & MARKET INTEL (YFINANCE + CCXT ARCHITECTURE)
+# 1. FINANCIAL & MARKET INTEL
 # ==============================================================================
 def get_market_quote(ticker: str) -> str:
     """Fetches real-time price, change %, high/low for Stocks, Crypto, and Forex."""
     sym = ticker.strip().upper()
-    # Normalize crypto / forex
     if sym in ["BTC", "BITCOIN"]: sym = "BTC-USD"
     elif sym in ["ETH", "ETHEREUM"]: sym = "ETH-USD"
     elif sym in ["SOL", "SOLANA"]: sym = "SOL-USD"
@@ -36,12 +36,9 @@ def get_market_quote(ticker: str) -> str:
 
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1d"
     try:
-        res = subprocess.run(
-            ["curl", "-s", "-m", "8", "-H", "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)", url],
-            capture_output=True, text=True, timeout=10
-        )
-        if res.returncode == 0 and res.stdout:
-            data = json.loads(res.stdout)
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+        with urllib.request.urlopen(req, timeout=10) as res:
+            data = json.loads(res.read().decode("utf-8"))
             meta = data["chart"]["result"][0]["meta"]
             price = meta.get("regularMarketPrice", 0.0)
             prev = meta.get("chartPreviousClose", price)
@@ -65,10 +62,8 @@ def get_market_quote(ticker: str) -> str:
     except Exception as e:
         return f"Market feed unreachable for '{ticker}': {e}"
 
-    return f"Unable to resolve market ticker '{ticker}'."
-
 # ==============================================================================
-# 2. TACTICAL OSINT & DIGITAL FOOTPRINT (SHERLOCK ARCHITECTURE)
+# 2. TACTICAL OSINT & DIGITAL FOOTPRINT
 # ==============================================================================
 SHERLOCK_PLATFORMS = [
     {"name": "GitHub", "url": "https://api.github.com/users/{}"},
@@ -82,19 +77,13 @@ SHERLOCK_PLATFORMS = [
 def check_single_target(platform: dict, handle: str) -> dict:
     url = platform["url"].format(handle)
     try:
-        res = subprocess.run(
-            ["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m", "5", "-A", "Mozilla/5.0", url],
-            capture_output=True, text=True, timeout=6
-        )
-        code = res.stdout.strip()
-        # Status 200 means profile exists
-        exists = code == "200"
-        return {"platform": platform["name"], "exists": exists, "url": url}
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as res:
+            return {"platform": platform["name"], "exists": res.status == 200, "url": url}
     except Exception:
         return {"platform": platform["name"], "exists": False, "url": url}
 
 def sherlock_scan(handle: str) -> str:
-    """Scans multiple major platforms simultaneously for the handle."""
     clean_handle = handle.strip().lstrip("@")
     results = []
     
@@ -118,10 +107,9 @@ def sherlock_scan(handle: str) -> str:
     return "\n".join(lines)
 
 # ==============================================================================
-# 3. EXECUTIVE CONTRACT DETECTIVE (UNSTRUCTURED ARCHITECTURE)
+# 3. EXECUTIVE CONTRACT DETECTIVE
 # ==============================================================================
 def analyze_contract_risk(clause_text: str) -> str:
-    """Detects legal and commercial risk factors in contract clauses."""
     risks = []
     text_lower = clause_text.lower()
 
@@ -146,7 +134,7 @@ def analyze_contract_risk(clause_text: str) -> str:
     )
 
 # ==============================================================================
-# 4. PERSONAL WEALTH & EXPENSE LEDGER (MAYBE FINANCE ARCHITECTURE)
+# 4. PERSONAL WEALTH & EXPENSE LEDGER
 # ==============================================================================
 def init_wealth_db():
     conn = sqlite3.connect(str(DB_PATH))
@@ -154,7 +142,7 @@ def init_wealth_db():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS wealth_ledger (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            entry_type TEXT NOT NULL, -- asset, expense, income
+            entry_type TEXT NOT NULL,
             category TEXT NOT NULL,
             amount REAL NOT NULL,
             currency TEXT DEFAULT 'USD',
@@ -212,19 +200,29 @@ def get_wealth_summary() -> str:
 
     return "\n".join(lines)
 
-# ==============================================================================
-# 5. OFFLINE WHISPER AUDIO ARCHITECTURE
-# ==============================================================================
-def get_offline_speech_status() -> str:
-    """Returns local offline speech capabilities and diagnostics."""
-    return (
-        "🎙️ [OFFLINE WHISPER & SPEECH STATUS]\n"
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        "• Push-to-Talk Bridge: Active (termux-speech-to-text native Android IME)\n"
-        "• Neural Voice Engine: edge-tts (British RyanNeural via mpv)\n"
-        "• Multimodal Offline Fallback: Local intent parser + offline command cache\n"
-        "• Zero Cloud Dependency: Push-to-talk voice commands execute 100% locally on device."
-    )
+def handle_wealth_command(cmd: str) -> str:
+    parts = cmd.strip().split()
+    if not parts:
+        return get_wealth_summary()
+    sub = parts[0].lower()
+    if sub == "/wealth":
+        return get_wealth_summary()
+    if sub in ("/expense", "/income", "/asset") and len(parts) >= 3:
+        try:
+            amt = float(parts[1].replace("$", "").replace("£", "").replace(",", ""))
+            cat = parts[2]
+            note = " ".join(parts[3:]) if len(parts) > 3 else ""
+            etype = "expense" if sub == "/expense" else ("income" if sub == "/income" else "asset")
+            return log_wealth_entry(etype, amt, cat, note)
+        except Exception as e:
+            return f"Invalid wealth entry format: {e}"
+    return get_wealth_summary()
+
+# Aliases
+fetch_stock_quote = get_market_quote
+fetch_crypto_quote = get_market_quote
+execute_osint_recon = sherlock_scan
+audit_contract_clause = analyze_contract_risk
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "ticker":

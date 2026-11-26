@@ -2,24 +2,35 @@
 """
 A.T.L.A.S. Visual Craft & Design Suite
 Incorporates:
-1. heydamir/unslop: Anti-Slop UI Audit & Redesign Engine (strips purple glows, emoji clutter, vibecoded AI telltales)
+1. heydamir/unslop: Anti-Slop UI Audit & Redesign Engine
 2. kaankiziltug/logo-design-skill: Geometric Vector SVG Logo & Brandmark Generator
-3. patch-gg/pixelfx: Procedural Pixel & Canvas Particle Effects Library for Games & Apps
+3. patch-gg/pixelfx: Procedural Pixel & Canvas Particle Effects Library
 """
 
 import sys
 import os
 import re
 import json
-import subprocess
+import urllib.request
+import urllib.error
 from pathlib import Path
 
-BASE_DIR = Path("/data/user/0/ai.antigem/files/home/projects/jarvis")
-sys.path.insert(0, str(BASE_DIR))
-import jarvis
+BASE_DIR = Path(__file__).resolve().parent
+
+def get_api_key() -> str:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if key:
+        return key
+    cfg = BASE_DIR / "config.json"
+    if cfg.exists():
+        try:
+            return json.loads(cfg.read_text(encoding="utf-8")).get("gemini_api_key", "").strip()
+        except Exception:
+            pass
+    return ""
 
 # ==============================================================================
-# 1. UNSLOP ENGINE (heydamir/unslop ARCHITECTURE)
+# 1. UNSLOP ENGINE
 # ==============================================================================
 UNSLOP_DIRECTIVE = """
 You are an elite Lead Product Designer operating under the 'unslop' protocol (by Damir Sokolovsky).
@@ -27,7 +38,7 @@ Your job is to take a vibecoded, AI-looking UI or screen and unslop it into a de
 
 THE 6 TELLTALE SLOP SIGNS TO RUTHLESSLY REMOVE:
 1. Gratuitous purple/cyan glowing neon gradients on backgrounds and cards.
-2. Emojis as primary button and menu labels (e.g., '☀️ Briefing', '🚀 Launch', '📋 Tasks').
+2. Emojis as primary button and menu labels.
 3. Excessive box-shadow glows on every border ('box-shadow: 0 0 20px ...').
 4. Shouting copy and uppercase tracked labels on body text.
 5. Uneven, chaotic spacing (replace with an exact 4/8/16/24/32px rhythm).
@@ -35,39 +46,35 @@ THE 6 TELLTALE SLOP SIGNS TO RUTHLESSLY REMOVE:
 
 DELIVERABLE:
 1. THE AUDIT: List the exact slop signs found in the input.
-2. DIRECTION: Set product character in 3 words (e.g. 'calm, exact, technical') and the world it belongs to.
-3. UNSLOPPED DESIGN SPEC & CODE: The clean, production-ready HTML/CSS, Tailwind, or Android layout with quiet chrome, deliberate typography, and high craft.
+2. DIRECTION: Set product character in 3 words and the world it belongs to.
+3. UNSLOPPED DESIGN SPEC & CODE: The clean, production-ready HTML/CSS, Tailwind, or Android layout with quiet chrome and deliberate typography.
 Address Naman directly with executive design precision.
 """
 
 def unslop_interface(input_text: str, api_key: str = "") -> str:
-    """Audits and unsloops a screen, code snippet, or UI description."""
-    key = api_key or jarvis.get_api_key()
+    key = api_key or get_api_key()
     payload = json.dumps({
         "system_instruction": {"parts": [{"text": UNSLOP_DIRECTIVE}]},
         "contents": [{"role": "user", "parts": [{"text": f"Unslop this UI / screen:\n\n{input_text.strip()}"}]}],
         "generationConfig": {"temperature": 0.3, "maxOutputTokens": 1000}
-    })
+    }).encode("utf-8")
 
-    models = ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash"]
+    models = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-1.5-flash"]
     for m in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}"
         try:
-            res = subprocess.run(
-                ["curl", "-s", "-m", "10", "-X", "POST", url, "-H", "Content-Type: application/json", "-d", payload],
-                capture_output=True, text=True, timeout=12
-            )
-            if res.returncode == 0 and res.stdout:
-                data = json.loads(res.stdout)
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=12) as res:
+                data = json.loads(res.read().decode("utf-8"))
                 if "candidates" in data and data["candidates"]:
                     return f"✨ [UNSLOP CRAFT ENGINE // DAMIR SOKOLOVSKY PROTOCOL]\n\n{data['candidates'][0]['content']['parts'][0]['text'].strip()}"
         except Exception:
-            pass
+            continue
 
     return "Unslop design engine temporarily busy, sir. Please retry in a moment."
 
 # ==============================================================================
-# 2. LOGO DESIGN ENGINE (kaankiziltug/logo-design-skill ARCHITECTURE)
+# 2. LOGO DESIGN ENGINE
 # ==============================================================================
 LOGO_DIRECTIVE = """
 You are a Master Brand Identity & Vector Logo Designer.
@@ -85,30 +92,25 @@ RULES FOR WORLD-CLASS SVG LOGO CRAFT:
 """
 
 def generate_brand_logo(brand_name: str, style_hint: str = "", api_key: str = "") -> str:
-    """Generates a production-ready geometric SVG logo."""
-    key = api_key or jarvis.get_api_key()
+    key = api_key or get_api_key()
     prompt = f"Design a world-class vector SVG logo for:\nBrand Name: {brand_name.strip()}\nDesign Direction/Vibe: {style_hint.strip() or 'Minimalist, precision, tech luxury'}"
     
     payload = json.dumps({
         "system_instruction": {"parts": [{"text": LOGO_DIRECTIVE}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.4, "maxOutputTokens": 900}
-    })
+    }).encode("utf-8")
 
-    models = ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash"]
+    models = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-1.5-flash"]
     for m in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}"
         try:
-            res = subprocess.run(
-                ["curl", "-s", "-m", "10", "-X", "POST", url, "-H", "Content-Type: application/json", "-d", payload],
-                capture_output=True, text=True, timeout=12
-            )
-            if res.returncode == 0 and res.stdout:
-                data = json.loads(res.stdout)
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=12) as res:
+                data = json.loads(res.read().decode("utf-8"))
                 if "candidates" in data and data["candidates"]:
                     result = data["candidates"][0]["content"]["parts"][0]["text"].strip()
                     
-                    # Extract SVG and save to disk if present
                     svg_match = re.search(r"<svg[\s\S]*?<\/svg>", result)
                     saved_path = ""
                     if svg_match:
@@ -121,12 +123,12 @@ def generate_brand_logo(brand_name: str, style_hint: str = "", api_key: str = ""
 
                     return f"🎨 [VECTOR LOGO DESIGN ENGINE]\nBrand: '{brand_name}'\n\n{result}{saved_path}"
         except Exception:
-            pass
+            continue
 
     return "Logo design engine temporarily busy, sir."
 
 # ==============================================================================
-# 3. PIXELFX PROCEDURAL CANVAS ENGINE (patch-gg/pixelfx ARCHITECTURE)
+# 3. PIXELFX PROCEDURAL CANVAS ENGINE
 # ==============================================================================
 PIXELFX_PRESETS = {
     "confetti": """
@@ -179,13 +181,16 @@ PIXELFX_PRESETS = {
 }
 
 def get_pixelfx_snippet(fx_name: str) -> str:
-    """Returns procedural pixel canvas animation snippet."""
     key = fx_name.strip().lower()
     if key in PIXELFX_PRESETS:
         return f"🎮 [PIXELFX CODE SNIPPET: {key.upper()}]\n```javascript{PIXELFX_PRESETS[key]}\n```"
-    
     available = ", ".join(PIXELFX_PRESETS.keys())
-    return f"Effect '{fx_name}' not found. Available presets: {available}. Or request a custom pixel shader."
+    return f"Effect '{fx_name}' not found. Available presets: {available}."
+
+# Aliases for router compatibility
+apply_unslop_rules = unslop_interface
+generate_vector_svg_logo = generate_brand_logo
+generate_procedural_vfx = get_pixelfx_snippet
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "unslop":

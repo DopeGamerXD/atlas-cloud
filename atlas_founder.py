@@ -13,12 +13,23 @@ import sys
 import os
 import json
 import re
-import subprocess
+import urllib.request
+import urllib.error
 from pathlib import Path
 
-BASE_DIR = Path("/data/user/0/ai.antigem/files/home/projects/jarvis")
-sys.path.insert(0, str(BASE_DIR))
-import jarvis
+BASE_DIR = Path(__file__).resolve().parent
+
+def get_api_key() -> str:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if key:
+        return key
+    cfg = BASE_DIR / "config.json"
+    if cfg.exists():
+        try:
+            return json.loads(cfg.read_text(encoding="utf-8")).get("gemini_api_key", "").strip()
+        except Exception:
+            pass
+    return ""
 
 BOARD_SYSTEM_DIRECTIVE = """
 You are the Executive Board of Directors for Naman, composed of three titans:
@@ -97,27 +108,24 @@ Tally the final purchase conversion rate (% of panel that bought).
 """
 
 def execute_founder_query(prompt: str, directive: str, api_key: str = "") -> str:
-    key = api_key or jarvis.get_api_key()
+    key = api_key or get_api_key()
     payload = json.dumps({
         "system_instruction": {"parts": [{"text": directive}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 900}
-    })
-    
-    models = ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash"]
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 1000}
+    }).encode("utf-8")
+
+    models = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-1.5-flash"]
     for m in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={key}"
         try:
-            res = subprocess.run(
-                ["curl", "-s", "-m", "10", "-X", "POST", url, "-H", "Content-Type: application/json", "-d", payload],
-                capture_output=True, text=True, timeout=12
-            )
-            if res.returncode == 0 and res.stdout:
-                data = json.loads(res.stdout)
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=12) as res:
+                data = json.loads(res.read().decode("utf-8"))
                 if "candidates" in data and data["candidates"]:
                     return data["candidates"][0]["content"]["parts"][0]["text"].strip()
         except Exception:
-            pass
+            continue
 
     return "Founder analysis service temporarily occupied. Please retry in a moment, sir."
 
@@ -145,6 +153,25 @@ def run_buyer_panel(idea: str, api_key: str = "") -> str:
     clean_idea = idea.strip()
     analysis = execute_founder_query(f"Run a 5-persona consumer panel on:\n\n{clean_idea}", CONSUMER_PANEL_DIRECTIVE, api_key)
     return f"👥 [SIMULATED BUYER CONSUMER PANEL]\nTarget: '{clean_idea}'\n\n{analysis}"
+
+def handle_founder_command(cmd: str, api_key: str = "") -> str:
+    lower = cmd.strip().lower()
+    if lower.startswith("/offer"):
+        idea = cmd[6:].strip() or "General business concept"
+        return build_grand_slam_offer(idea, api_key)
+    elif lower.startswith("/pricing"):
+        idea = cmd[8:].strip() or "General business concept"
+        return run_pricing_strategy(idea, api_key)
+    elif lower.startswith("/cfo"):
+        idea = cmd[4:].strip() or "General business concept"
+        return run_cfo_audit(idea, api_key)
+    elif lower.startswith("/panel"):
+        idea = cmd[6:].strip() or "General business concept"
+        return run_buyer_panel(idea, api_key)
+    elif lower.startswith("/founder"):
+        idea = cmd[8:].strip() or "General business concept"
+        return test_business_idea(idea, api_key)
+    return test_business_idea(cmd, api_key)
 
 if __name__ == "__main__":
     if len(sys.argv) > 2:
