@@ -562,12 +562,12 @@
                 <h2>Welcome back, Naman.</h2>
                 <p>A.T.L.A.S. neural architecture is online and synchronized. Real-time telemetry, APK forge, market intel, and autonomous workflows are standing by.</p>
                 <div class="suggestion-grid">
-                    <button class="suggestion-btn" onclick="sendQuick('morning briefing')">🌅 Briefing</button>
-                    <button class="suggestion-btn" onclick="sendQuick('price of NVDA and BTC')">📈 Market Tickers</button>
-                    <button class="suggestion-btn" onclick="sendQuick('/wealth')">💎 Wealth Ledger</button>
-                    <button class="suggestion-btn" onclick="sendQuick('my tasks')">📋 My Tasks</button>
-                    <button class="suggestion-btn" onclick="sendQuick('/brain')">🧠 Memory Ledger</button>
-                    <button class="suggestion-btn" onclick="sendQuick('torch on')">🔦 Torch Control</button>
+                    <button class="suggestion-btn" onclick="sendQuick('Executive briefing')">Executive Briefing</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/founder Enterprise AI Copilot')">Founder Audit</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/offer Indian Restaurant Catering')">Grand Slam Offer</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/ticker NVDA')">Market Intelligence</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/wealth')">Wealth Ledger</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/cfo Cloud Ghost Kitchen')">CFO Stress-Test</button>
                 </div>
             </div>
         </section>
@@ -584,15 +584,15 @@
     <div class="dock-container">
         <!-- Quick Action Chips -->
         <div class="quick-chips-scroll">
-            <div class="action-chip" onclick="sendQuick('morning briefing')">🌅 Morning Intel</div>
-            <div class="action-chip" onclick="sendQuick('price of BTC')">📈 Bitcoin Ticker</div>
-            <div class="action-chip" onclick="sendQuick('price of NVDA')">📈 Nvidia Stock</div>
-            <div class="action-chip" onclick="sendQuick('/wealth')">💎 Wealth Ledger</div>
-            <div class="action-chip" onclick="sendQuick('/brain')">🧠 Memory Brain</div>
-            <div class="action-chip" onclick="sendQuick('/flows')">⚡ Workflows</div>
-            <div class="action-chip" onclick="sendQuick('my tasks')">📋 Task Sentinel</div>
-            <div class="action-chip" onclick="sendQuick('torch on')">🔦 Flashlight On</div>
-            <div class="action-chip" onclick="sendQuick('torch off')">🔦 Flashlight Off</div>
+            <div class="action-chip" onclick="sendQuick('Executive briefing')">Morning Briefing</div>
+            <div class="action-chip" onclick="sendQuick('/ticker BTC')">BTC Market</div>
+            <div class="action-chip" onclick="sendQuick('/ticker NVDA')">NVDA Market</div>
+            <div class="action-chip" onclick="sendQuick('/founder')">Founder Board</div>
+            <div class="action-chip" onclick="sendQuick('/offer')">Hormozi Offer</div>
+            <div class="action-chip" onclick="sendQuick('/pricing')">Pricing Ladder</div>
+            <div class="action-chip" onclick="sendQuick('/cfo')">CFO Unit Economics</div>
+            <div class="action-chip" onclick="sendQuick('/panel')">Consumer Panel</div>
+            <div class="action-chip" onclick="sendQuick('/wealth')">Wealth Ledger</div>
         </div>
 
         <!-- Input Bar -->
@@ -693,13 +693,15 @@
                 const data = await res.json();
                 
                 if (data.battery_pct !== undefined) {
-                    const bp = data.battery_pct + '%';
-                    document.getElementById('txt-battery').textContent = bp;
-                    document.getElementById('val-battery').textContent = bp;
-                    document.getElementById('bar-battery').style.width = bp;
+                    const rawBp = String(data.battery_pct);
+                    const bpDisplay = rawBp.includes('%') ? rawBp : rawBp + '%';
+                    document.getElementById('txt-battery').textContent = bpDisplay;
+                    document.getElementById('val-battery').textContent = bpDisplay;
+                    document.getElementById('bar-battery').style.width = '100%';
                 }
                 if (data.temperature !== undefined) {
-                    document.getElementById('val-temp').textContent = Math.round(data.temperature) + '°C';
+                    const numTemp = typeof data.temperature === 'number' ? data.temperature : (parseFloat(data.temperature) || 24);
+                    document.getElementById('val-temp').textContent = Math.round(numTemp) + '°C';
                 }
                 if (data.storage_pct !== undefined) {
                     document.getElementById('val-storage').textContent = data.storage_pct;

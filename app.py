@@ -265,7 +265,7 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
             data = {
                 "status": "online",
                 "battery_pct": "100% CLOUD",
-                "temperature": "24 C OPTIMAL",
+                "temperature": 24,
                 "storage_pct": "NVMe PRO",
                 "mode": "24/7 Cloud Core"
             }
