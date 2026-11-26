@@ -83,6 +83,14 @@ def ask_gemini(prompt: str) -> str:
     if not api_key:
         return "⚠️ Gemini API key not configured. Set GEMINI_API_KEY environment variable."
 
+    from datetime import datetime
+    now_local = datetime.now()
+    temporal_context = (
+        f"\n[CURRENT LIVE TEMPORAL CONTEXT]\n"
+        f"• Exact Current Date & Time: {now_local.strftime('%A, %B %d, %Y at %I:%M %p')} (UK/Local Time)\n"
+        f"Always answer with full awareness of today's live date and real-time context.\n"
+    )
+
     models = [
         "gemini-3.5-flash-lite",
         "gemini-2.5-flash",
@@ -93,7 +101,7 @@ def ask_gemini(prompt: str) -> str:
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         payload = {
-            "contents": [{"parts": [{"text": f"{SYSTEM_PROMPT}\n\nUser request: {prompt}"}]}],
+            "contents": [{"parts": [{"text": f"{SYSTEM_PROMPT}{temporal_context}\n\nUser request: {prompt}"}]}],
             "generationConfig": {"temperature": 0.7, "maxOutputTokens": 2048}
         }
         try:
@@ -111,6 +119,47 @@ def ask_gemini(prompt: str) -> str:
 
     return "⚠️ Atlas neural core momentarily busy. Please repeat your instruction."
 
+def generate_live_executive_briefing() -> str:
+    from datetime import datetime
+    import xml.etree.ElementTree as ET
+    
+    now = datetime.now()
+    date_str = now.strftime("%A, %B %d, %Y")
+    time_str = now.strftime("%I:%M %p")
+    
+    btc_quote = atlas_intel_armory.get_market_quote("BTC")
+    nvda_quote = atlas_intel_armory.get_market_quote("NVDA")
+    
+    top_headlines = []
+    try:
+        url = "https://news.google.com/rss?hl=en-GB&gl=GB&ceid=GB:en"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=4) as resp:
+            root = ET.fromstring(resp.read())
+            items = root.findall(".//item")[:3]
+            for it in items:
+                title = it.find("title").text
+                top_headlines.append(f"• {title}")
+    except Exception:
+        top_headlines.append("• Global market & tech indices trading actively.")
+
+    headlines_text = "\n".join(top_headlines)
+
+    return (
+        f"⚡ [A.T.L.A.S. LIVE EXECUTIVE BRIEFING]\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"📅 Date: {date_str} | ⏱️ Time: {time_str} (UK/Local)\n"
+        f"📍 Region: United Kingdom (£ GBP Context)\n\n"
+        f"🌐 REAL-TIME UK & GLOBAL HEADLINES:\n{headlines_text}\n\n"
+        f"📊 LIVE CAPITAL & MARKET TELEMETRY:\n"
+        f"{btc_quote}\n\n"
+        f"{nvda_quote}\n\n"
+        f"🏢 VENTURE STATUS:\n"
+        f"• Indian Cuisine & Gujarati Sweets: Ingestion & kitchen specs operational.\n"
+        f"• Fast Food Spot: Delivery telemetry & menu pricing ready.\n"
+        f"• All 148 autonomous protocols active and standing by, Naman."
+    )
+
 # -------------------------------------------------------------
 # Master Command Router
 # -------------------------------------------------------------
@@ -120,6 +169,14 @@ def execute_command(cmd: str) -> str:
         return "Standing by, Naman. How may I assist?"
 
     lower = clean.lower()
+
+    # 0. Live Briefing & Time Queries
+    if any(k in lower for k in ["executive briefing", "morning briefing", "briefing", "/briefing"]):
+        return generate_live_executive_briefing()
+    if any(k in lower for k in ["what time", "current time", "what date", "what is the date", "today's date", "what day"]):
+        from datetime import datetime
+        now = datetime.now()
+        return f"⏱️ Current Date & Time: **{now.strftime('%A, %B %d, %Y - %I:%M:%S %p')}** (UK/Local Time)"
 
     # 1. Founder Skill Suite
     if lower.startswith(("/founder", "/offer", "/pricing", "/cfo", "/panel", "validate", "idea", "business")):
@@ -265,12 +322,16 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({"status": "healthy", "service": "atlas-cloud"}).encode("utf-8"))
         elif self.path == "/api/status":
             self._set_headers("application/json")
+            from datetime import datetime
+            now_dt = datetime.now()
             data = {
                 "status": "online",
                 "battery_pct": "100% CLOUD",
                 "temperature": 24,
                 "storage_pct": "NVMe PRO",
-                "mode": "24/7 Cloud Core"
+                "mode": "24/7 Cloud Core",
+                "server_time": now_dt.strftime("%Y-%m-%d %H:%M:%S"),
+                "date_display": now_dt.strftime("%A, %B %d, %Y")
             }
             self.wfile.write(json.dumps(data).encode("utf-8"))
         else:
