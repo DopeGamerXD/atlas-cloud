@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>A.T.L.A.S. // Executive Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #090A0F;
+            --surface-card: #12131A;
+            --surface-card-hover: #181924;
+            --surface-elevated: rgba(24, 25, 36, 0.7);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-focus: #6366F1;
+            
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            
+            --accent-indigo: #6366F1;
+            --accent-glow: rgba(99, 102, 241, 0.25);
+            --emerald-positive: #10B981;
+            --emerald-glow: rgba(16, 185, 129, 0.2);
+            --rose-negative: #F43F5E;
+            --cyan-accent: #06B6D4;
+            --amber-accent: #F59E0B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.04) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Top Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(9, 10, 15, 0.82);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+            font-size: 18px;
+        }
+
+        .brand-info h1 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-badge {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            letter-spacing: 0.05em;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.01em;
+        }
+
+        .telemetry-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald-positive);
+            box-shadow: 0 0 8px var(--emerald-positive);
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        /* Container Layout */
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px 16px 120px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Tremor Style KPI Grid */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .kpi-row {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+        }
+
+        .kpi-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: var(--surface-card-hover);
+        }
+
+        .kpi-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+        }
+
+        .kpi-val {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        .kpi-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .kpi-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            border-radius: 2px;
+            width: 88%;
+            transition: width 0.4s ease;
+        }
+
+        /* Conversational Message Stream */
+        .chat-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .message-bubble {
+            display: flex;
+            flex-direction: column;
+            max-width: 90%;
+            border-radius: 16px;
+            padding: 14px 18px;
+            line-height: 1.55;
+            font-size: 14px;
+            animation: fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-user {
+            align-self: flex-end;
+            background: #181926;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            color: #f1f5f9;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-atlas {
+            align-self: flex-start;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .message-atlas pre {
+            background: #090a0f;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #38bdf8;
+        }
+
+        .message-atlas code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .message-atlas h3, .message-atlas h4 {
+            margin: 10px 0 4px 0;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .message-atlas ul, .message-atlas ol {
+            margin-left: 18px;
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            align-self: flex-end;
+        }
+
+        /* Hero Welcome Box */
+        .welcome-hero {
+            background: linear-gradient(135deg, rgba(24, 25, 36, 0.95), rgba(18, 19, 26, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-hero h2 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-hero p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .suggestion-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .suggestion-btn:hover, .suggestion-btn:active {
+            background: rgba(99, 102, 241, 0.12);
+            border-color: rgba(99, 102, 241, 0.35);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* Bottom Floating Bar & Command Dock */
+        .dock-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 0 16px 16px 16px;
+            background: linear-gradient(to top, rgba(9, 10, 15, 0.98) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .quick-chips-scroll {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            padding: 2px 0;
+            pointer-events: auto;
+        }
+
+        .quick-chips-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .action-chip {
+            white-space: nowrap;
+            background: rgba(24, 25, 36, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .action-chip:hover, .action-chip:active {
+            background: var(--accent-indigo);
+            border-color: var(--accent-indigo);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .input-dock {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(20, 21, 30, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 6px 8px 6px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            pointer-events: auto;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-dock:focus-within {
+            border-color: var(--accent-indigo);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
+        }
+
+        .input-dock input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .input-dock input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover, .icon-btn:active {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .icon-btn.send-btn {
+            background: var(--accent-indigo);
+            color: #ffffff;
+            box-shadow: 0 2px 10px var(--accent-glow);
+        }
+
+        .icon-btn.send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .recording {
+            background: var(--rose-negative) !important;
+            animation: pulse-mic 1s infinite alternate;
+        }
+
+        @keyframes pulse-mic {
+            from { box-shadow: 0 0 4px var(--rose-negative); }
+            to { box-shadow: 0 0 16px var(--rose-negative); }
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 10px 16px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            animation: typing 1.2s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="brand-area">
+            <div class="brand-logo">⚡</div>
+            <div class="brand-info">
+                <h1>A.T.L.A.S. <span class="brand-badge">PRO</span></h1>
+                <div class="brand-sub">Autonomous Executive OS</div>
+            </div>
+        </div>
+
+        <div class="telemetry-pills">
+            <div class="stat-pill">
+                <div class="status-dot"></div>
+                <span>ONLINE</span>
+            </div>
+            <div class="stat-pill" id="pill-battery">
+                <span>⚡</span>
+                <span id="txt-battery">88%</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- KPI Dashboard (Tremor Style) -->
+        <section class="kpi-row">
+            <div class="kpi-card">
+                <span class="kpi-label">Power Core</span>
+                <span class="kpi-val" id="val-battery">88%</span>
+                <div class="kpi-bar"><div class="kpi-bar-fill" id="bar-battery" style="width: 88%;"></div></div>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Thermal State</span>
+                <span class="kpi-val" id="val-temp">33°C</span>
+                <div class="kpi-bar"><div class="kpi-bar-fill" style="width: 35%; background: var(--cyan-accent);"></div></div>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Storage Capacity</span>
+                <span class="kpi-val" id="val-storage">97%</span>
+                <div class="kpi-bar"><div class="kpi-bar-fill" style="width: 97%; background: var(--amber-accent);"></div></div>
+            </div>
+        </section>
+
+        <!-- Conversational Stream -->
+        <section class="chat-stream" id="chat-stream">
+            <!-- Welcome Hero -->
+            <div class="welcome-hero" id="welcome-hero">
+                <h2>Welcome back, Naman.</h2>
+                <p>A.T.L.A.S. neural architecture is online and synchronized. Real-time telemetry, APK forge, market intel, and autonomous workflows are standing by.</p>
+                <div class="suggestion-grid">
+                    <button class="suggestion-btn" onclick="sendQuick('morning briefing')">🌅 Briefing</button>
+                    <button class="suggestion-btn" onclick="sendQuick('price of NVDA and BTC')">📈 Market Tickers</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/wealth')">💎 Wealth Ledger</button>
+                    <button class="suggestion-btn" onclick="sendQuick('my tasks')">📋 My Tasks</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/brain')">🧠 Memory Ledger</button>
+                    <button class="suggestion-btn" onclick="sendQuick('torch on')">🔦 Torch Control</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </div>
+    </main>
+
+    <!-- Bottom Dock -->
+    <div class="dock-container">
+        <!-- Quick Action Chips -->
+        <div class="quick-chips-scroll">
+            <div class="action-chip" onclick="sendQuick('morning briefing')">🌅 Morning Intel</div>
+            <div class="action-chip" onclick="sendQuick('price of BTC')">📈 Bitcoin Ticker</div>
+            <div class="action-chip" onclick="sendQuick('price of NVDA')">📈 Nvidia Stock</div>
+            <div class="action-chip" onclick="sendQuick('/wealth')">💎 Wealth Ledger</div>
+            <div class="action-chip" onclick="sendQuick('/brain')">🧠 Memory Brain</div>
+            <div class="action-chip" onclick="sendQuick('/flows')">⚡ Workflows</div>
+            <div class="action-chip" onclick="sendQuick('my tasks')">📋 Task Sentinel</div>
+            <div class="action-chip" onclick="sendQuick('torch on')">🔦 Flashlight On</div>
+            <div class="action-chip" onclick="sendQuick('torch off')">🔦 Flashlight Off</div>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="input-dock">
+            <button class="icon-btn" id="mic-btn" onclick="toggleVoice()" title="Push to talk">🎙️</button>
+            <input type="text" id="cmd-input" placeholder="Ask Atlas, run command, or /craft an app..." autocomplete="off">
+            <button class="icon-btn send-btn" id="send-btn" onclick="submitCommand()" title="Send">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('cmd-input');
+        const chatStream = document.getElementById('chat-stream');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const welcomeHero = document.getElementById('welcome-hero');
+
+        // Enter key to send
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitCommand();
+        });
+
+        function sendQuick(cmd) {
+            input.value = cmd;
+            submitCommand();
+        }
+
+        async function submitCommand() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Hide welcome hero on first message
+            if (welcomeHero) welcomeHero.style.display = 'none';
+
+            addMessage(text, 'user');
+            input.value = '';
+            showTyping(true);
+
+            try {
+                const res = await fetch('/api/command', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ command: text })
+                });
+                const data = await res.json();
+                showTyping(false);
+                addMessage(data.response || 'Action completed, sir.', 'atlas');
+            } catch (err) {
+                showTyping(false);
+                addMessage('Connection error with Atlas core: ' + err, 'atlas');
+            }
+        }
+
+        function addMessage(content, sender) {
+            const bubble = document.createElement('div');
+            bubble.className = `message-bubble message-${sender}`;
+            
+            if (sender === 'atlas') {
+                // Format basic markdown elements
+                let formatted = escapeHtml(content)
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    .replace(/\n/g, '<br>');
+                bubble.innerHTML = formatted;
+            } else {
+                bubble.textContent = content;
+            }
+
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'msg-time';
+            const now = new Date();
+            timeSpan.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            bubble.appendChild(timeSpan);
+
+            chatStream.appendChild(bubble);
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function showTyping(show) {
+            typingIndicator.style.display = show ? 'flex' : 'none';
+            if (show) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Telemetry Poller
+        async function updateTelemetry() {
+            try {
+                const res = await fetch('/api/status');
+                const data = await res.json();
+                
+                if (data.battery_pct !== undefined) {
+                    const bp = data.battery_pct + '%';
+                    document.getElementById('txt-battery').textContent = bp;
+                    document.getElementById('val-battery').textContent = bp;
+                    document.getElementById('bar-battery').style.width = bp;
+                }
+                if (data.temperature !== undefined) {
+                    document.getElementById('val-temp').textContent = Math.round(data.temperature) + '°C';
+                }
+                if (data.storage_pct !== undefined) {
+                    document.getElementById('val-storage').textContent = data.storage_pct;
+                }
+            } catch (e) {}
+        }
+        setInterval(updateTelemetry, 10000);
+        updateTelemetry();
+
+        // Push-to-Talk Voice
+        let recognition = null;
+        let isRecording = false;
+
+        function toggleVoice() {
+            const micBtn = document.getElementById('mic-btn');
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRec) {
+                alert('Browser speech recognition not supported. You can speak into Telegram instead!');
+                return;
+            }
+
+            if (!recognition) {
+                recognition = new SpeechRec();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                recognition.onstart = () => {
+                    isRecording = true;
+                    micBtn.classList.add('recording');
+                };
+
+                recognition.onresult = (e) => {
+                    const transcript = e.results[0][0].transcript;
+                    input.value = transcript;
+                    submitCommand();
+                };
+
+                recognition.onerror = () => {
+                    isRecording = false;
+                    micBtn.classList.remove('recording');
+                };
+
+                recognition.onend = () => {
+                    isRecording = false;
+                    micBtn.classList.remove('recording');
+                };
+            }
+
+            if (!isRecording) {
+                recognition.start();
+            } else {
+                recognition.stop();
+            }
+        }
+    </script>
+</body>
+</html>

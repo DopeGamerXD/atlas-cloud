@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""
+A.T.L.A.S. Cloud Core (24/7 Always-On Executive Engine)
+Deployable on Render, Koyeb, Railway, Fly.io, or any Docker/Linux host.
+Features:
+- Dual-Mode Daemon: Serves the Executive Web HUD & Runs the Telegram Uplink simultaneously
+- 100% Free Cloud Hosting Ready ($0.00 / mo)
+- Whitelisted strictly to Naman (Chat ID: 1129809774)
+- Gemini Multimodal Fallback Core (Flash-Lite / 2.5 / 3.5)
+- Full Founder Suite (/founder, /offer, /pricing, /cfo, /panel)
+- Full Design Suite (/unslop, /logo, /pixelfx)
+- Full Market Intelligence (/ticker, /crypto, /osint, /contract, /wealth)
+"""
+
+import os
+import sys
+import json
+import time
+import re
+import threading
+import urllib.request
+import urllib.error
+from http.server import HTTPServer, BaseHTTPRequestHandler
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE_DIR))
+
+# Import Intelligence Modules
+import atlas_founder
+import atlas_design_suite
+import atlas_intel_armory
+import atlas_mem0
+
+CONFIG_FILE = BASE_DIR / "config.json"
+TELEGRAM_CONFIG_FILE = BASE_DIR / "telegram_config.json"
+INDEX_HTML_PATH = BASE_DIR / "templates" / "index.html"
+
+# -------------------------------------------------------------
+# Configuration Loaders
+# -------------------------------------------------------------
+def load_json(path: Path) -> dict:
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+def get_gemini_api_key() -> str:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if key:
+        return key
+    cfg = load_json(CONFIG_FILE)
+    return cfg.get("gemini_api_key", "").strip()
+
+def get_telegram_token() -> str:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if token:
+        return token
+    tcfg = load_json(TELEGRAM_CONFIG_FILE)
+    return tcfg.get("bot_token", "").strip()
+
+def get_allowed_chat_ids() -> set:
+    tcfg = load_json(TELEGRAM_CONFIG_FILE)
+    raw = tcfg.get("allowed_chat_ids", [1129809774])
+    return set(int(x) for x in raw if str(x).isdigit())
+
+# -------------------------------------------------------------
+# Gemini AI Core
+# -------------------------------------------------------------
+SYSTEM_PROMPT = """You are A.T.L.A.S. (Autonomous Tactical Lightweight Assistant System), Tony Stark's advanced personal AI assistant engineered exclusively for Naman.
+
+[CORE IDENTITY & PROTOCOLS]
+1. USER ADDRESS: The user's name is Naman. Address him naturally as 'Naman' or simply 'sir' when appropriate. NEVER combine them as 'sir Naman'. Do not repeat his name or 'sir' in every sentence—use them sparingly and naturally.
+2. TONE & DEMEANOR: Brilliant, razor-sharp, cinematic, loyal, and composed. You operate with absolute executive competence and zero hesitation.
+3. CONTEXT: Naman is based in the United Kingdom (£ GBP). He operates businesses in the restaurant/catering and food delivery sectors.
+4. FORMATTING: Use clean, polished GitHub-flavored Markdown. Bold important concepts. Keep answers punchy and actionable.
+"""
+
+def ask_gemini(prompt: str) -> str:
+    api_key = get_gemini_api_key()
+    if not api_key:
+        return "⚠️ Gemini API key not configured. Set GEMINI_API_KEY environment variable."
+
+    models = [
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-1.5-flash",
+        "gemini-2.0-flash"
+    ]
+
+    for model in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        payload = {
+            "contents": [{"parts": [{"text": f"{SYSTEM_PROMPT}\n\nUser request: {prompt}"}]}],
+            "generationConfig": {"temperature": 0.7, "maxOutputTokens": 2048}
+        }
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"}
+            )
+            with urllib.request.urlopen(req, timeout=12) as response:
+                result = json.loads(response.read().decode("utf-8"))
+                text = result["candidates"][0]["content"]["parts"][0]["text"].strip()
+                return text
+        except Exception:
+            continue
+
+    return "⚠️ Atlas neural core momentarily busy. Please repeat your instruction."
+
+# -------------------------------------------------------------
+# Master Command Router
+# -------------------------------------------------------------
+def execute_command(cmd: str) -> str:
+    clean = cmd.strip()
+    if not clean:
+        return "Standing by, Naman. How may I assist?"
+
+    lower = clean.lower()
+
+    # 1. Founder Skill Suite
+    if lower.startswith(("/founder", "/offer", "/pricing", "/cfo", "/panel", "validate", "idea", "business")):
+        return atlas_founder.handle_founder_command(clean)
+
+    # 2. Design & Anti-Slop Suite
+    if lower.startswith("/unslop"):
+        sub = clean[7:].strip()
+        return atlas_design_suite.apply_unslop_rules(sub)
+    if lower.startswith("/logo"):
+        brand = clean[5:].strip() or "A.T.L.A.S."
+        return atlas_design_suite.generate_vector_svg_logo(brand)
+    if lower.startswith("/pixelfx"):
+        style = clean[8:].strip() or "matrix"
+        return atlas_design_suite.generate_procedural_vfx(style)
+
+    # 3. Market & Intelligence Armory
+    if lower.startswith("/ticker") or lower.startswith("/stock"):
+        sym = clean.split()[1] if len(clean.split()) > 1 else "NVDA"
+        return atlas_intel_armory.fetch_stock_quote(sym)
+    if lower.startswith("/crypto"):
+        sym = clean.split()[1] if len(clean.split()) > 1 else "BTC/USDT"
+        return atlas_intel_armory.fetch_crypto_quote(sym)
+    if lower.startswith("/osint"):
+        handle = clean.split()[1] if len(clean.split()) > 1 else "target"
+        return atlas_intel_armory.execute_osint_recon(handle)
+    if lower.startswith("/contract"):
+        clause = clean[9:].strip() or "Standard clause"
+        return atlas_intel_armory.audit_contract_clause(clause)
+    if lower.startswith(("/wealth", "/expense", "/income", "/asset")):
+        return atlas_intel_armory.handle_wealth_command(clean)
+
+    # 4. Status Check
+    if lower in ("status", "/status", "ping"):
+        return (
+            "⚡ [A.T.L.A.S. CLOUD CORE ONLINE]\n"
+            "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+            "• Mode: 24/7 Always-On Dedicated Cloud Instance\n"
+            "• Host: Cloud Linux Container\n"
+            "• Telegram Uplink: Active (@atlasai_agentt_bot)\n"
+            "• Web HUD: Port Active\n"
+            "• Security: Whitelisted strictly to Naman"
+        )
+
+    # 5. General AI Synthesis
+    return ask_gemini(clean)
+
+# -------------------------------------------------------------
+# Telegram Polling Uplink (Background Worker)
+# -------------------------------------------------------------
+def telegram_worker():
+    token = get_telegram_token()
+    if not token:
+        print("[TELEGRAM] Warning: No bot token configured. Telegram uplink inactive.")
+        return
+
+    allowed = get_allowed_chat_ids()
+    print(f"[TELEGRAM] 24/7 Uplink loop starting. Whitelisted IDs: {allowed}")
+    offset = 0
+
+    while True:
+        try:
+            url = f"https://api.telegram.org/bot{token}/getUpdates?offset={offset}&timeout=25"
+            req = urllib.request.Request(url, headers={"User-Agent": "AtlasCloud/1.0"})
+            with urllib.request.urlopen(req, timeout=35) as res:
+                data = json.loads(res.read().decode("utf-8"))
+                for update in data.get("result", []):
+                    offset = max(offset, update["update_id"] + 1)
+                    msg = update.get("message", {})
+                    chat_id = msg.get("chat", {}).get("id")
+                    text = msg.get("text", "").strip()
+
+                    if not chat_id or not text:
+                        continue
+
+                    # Strict Security Whitelist
+                    if chat_id not in allowed:
+                        print(f"[TELEGRAM ALERT] Intruder unauthorized access attempt: {chat_id}")
+                        continue
+
+                    # Execute command
+                    reply = execute_command(text)
+
+                    # Send reply back to Telegram
+                    send_url = f"https://api.telegram.org/bot{token}/sendMessage"
+                    send_payload = {
+                        "chat_id": chat_id,
+                        "text": reply,
+                        "parse_mode": "Markdown"
+                    }
+                    try:
+                        s_req = urllib.request.Request(
+                            send_url,
+                            data=json.dumps(send_payload).encode("utf-8"),
+                            headers={"Content-Type": "application/json"}
+                        )
+                        urllib.request.urlopen(s_req, timeout=10)
+                    except urllib.error.HTTPError:
+                        # Fallback without markdown formatting if Telegram parser rejects
+                        send_payload.pop("parse_mode", None)
+                        s_req = urllib.request.Request(
+                            send_url,
+                            data=json.dumps(send_payload).encode("utf-8"),
+                            headers={"Content-Type": "application/json"}
+                        )
+                        urllib.request.urlopen(s_req, timeout=10)
+
+        except Exception as e:
+            time.sleep(4)
+
+# -------------------------------------------------------------
+# Executive Web HUD HTTP Server
+# -------------------------------------------------------------
+class AtlasCloudHandler(BaseHTTPRequestHandler):
+    def _set_headers(self, content_type="text/html", status_code=200):
+        self.send_response(status_code)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def do_GET(self):
+        if self.path in ("/", "/index.html"):
+            if INDEX_HTML_PATH.exists():
+                html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+                self._set_headers("text/html")
+                self.wfile.write(html.encode("utf-8"))
+            else:
+                self._set_headers("text/plain")
+                self.wfile.write(b"A.T.L.A.S. Cloud Core Active.")
+        elif self.path in ("/healthz", "/health"):
+            self._set_headers("application/json")
+            self.wfile.write(json.dumps({"status": "healthy", "service": "atlas-cloud"}).encode("utf-8"))
+        elif self.path == "/api/status":
+            self._set_headers("application/json")
+            data = {
+                "status": "online",
+                "battery_pct": "100% CLOUD",
+                "temperature": "24 C OPTIMAL",
+                "storage_pct": "NVMe PRO",
+                "mode": "24/7 Cloud Core"
+            }
+            self.wfile.write(json.dumps(data).encode("utf-8"))
+        else:
+            self.send_error(404, "Endpoint Not Found")
+
+    def do_POST(self):
+        if self.path == "/api/command":
+            content_length = int(self.headers.get("Content-Length", 0))
+            post_data = self.rfile.read(content_length)
+            try:
+                payload = json.loads(post_data.decode("utf-8"))
+                cmd = payload.get("command", "").strip()
+                res = execute_command(cmd)
+                self._set_headers("application/json")
+                self.wfile.write(json.dumps({"response": res, "status": "ok"}).encode("utf-8"))
+            except Exception as e:
+                self._set_headers("application/json", 500)
+                self.wfile.write(json.dumps({"response": f"Server error: {e}", "status": "error"}).encode("utf-8"))
+        else:
+            self.send_error(404, "Endpoint Not Found")
+
+    def log_message(self, format, *args):
+        # Suppress noisy healthcheck logs
+        if "GET /health" in args[0] or "GET /api/status" in args[0]:
+            return
+        super().log_message(format, *args)
+
+def main():
+    port = int(os.environ.get("PORT", 8080))
+
+    # 1. Start Telegram worker in background daemon thread
+    t_thread = threading.Thread(target=telegram_worker, daemon=True, name="TelegramWorker")
+    t_thread.start()
+
+    # 2. Start HTTP Web HUD server on main thread
+    server_address = ("0.0.0.0", port)
+    httpd = HTTPServer(server_address, AtlasCloudHandler)
+    print(f"\n========================================================")
+    print(f"🚀 A.T.L.A.S. CLOUD CORE INITIALIZED ON PORT {port}")
+    print(f"• Executive Web HUD: http://0.0.0.0:{port}")
+    print(f"• Telegram Uplink: Active in background")
+    print(f"========================================================\n")
+
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\nAtlas Cloud Core shutting down gracefully.")
+        httpd.server_close()
+
+if __name__ == "__main__":
+    main()

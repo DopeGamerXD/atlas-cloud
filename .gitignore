@@ -1,0 +1,7 @@
+config.json
+telegram_config.json
+.env
+*.db
+*.log
+__pycache__/
+*.pyc
