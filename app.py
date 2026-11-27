@@ -13,6 +13,7 @@ Features:
 """
 
 import os
+import secrets
 import sys
 import json
 import time
@@ -290,12 +291,58 @@ def telegram_worker():
 # -------------------------------------------------------------
 # Executive Web HUD HTTP Server
 # -------------------------------------------------------------
+
+# -------------------------------------------------------------
+# Security & Master Passkey Authentication Engine
+# -------------------------------------------------------------
+DEFAULT_PASSKEY = "naman2026"
+ACTIVE_SESSIONS = set()
+
+def get_configured_passkey() -> str:
+    key = os.environ.get("ATLAS_PASSKEY", "").strip()
+    if key:
+        return key
+    cfg = load_json(CONFIG_FILE)
+    return cfg.get("security_passkey", DEFAULT_PASSKEY).strip()
+
+def create_session_token() -> str:
+    token = secrets.token_hex(24)
+    ACTIVE_SESSIONS.add(token)
+    return token
+
+def is_authenticated(headers) -> bool:
+    expected_passkey = get_configured_passkey()
+    
+    # 1. Bearer Token
+    auth_header = headers.get("Authorization", "").strip()
+    if auth_header.startswith("Bearer "):
+        token = auth_header[7:].strip()
+        if token in ACTIVE_SESSIONS or token == expected_passkey:
+            return True
+
+    # 2. X-Atlas-Passkey Header
+    raw_passkey = headers.get("X-Atlas-Passkey", "").strip()
+    if raw_passkey and raw_passkey == expected_passkey:
+        return True
+
+    # 3. Cookie atlas_token
+    cookie = headers.get("Cookie", "")
+    if cookie:
+        for part in cookie.split(";"):
+            part = part.strip()
+            if part.startswith("atlas_token="):
+                t = part.split("=", 1)[1].strip()
+                if t in ACTIVE_SESSIONS or t == expected_passkey:
+                    return True
+
+    return False
+
 class AtlasCloudHandler(BaseHTTPRequestHandler):
     def _set_headers(self, content_type="text/html", status_code=200):
         self.send_response(status_code)
         self.send_header("Content-Type", content_type)
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Atlas-Passkey")
         self.end_headers()
 
     def do_HEAD(self):
@@ -305,7 +352,7 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Atlas-Passkey")
         self.end_headers()
 
     def do_GET(self):
@@ -321,6 +368,10 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
             self._set_headers("application/json")
             self.wfile.write(json.dumps({"status": "healthy", "service": "atlas-cloud"}).encode("utf-8"))
         elif self.path == "/api/status":
+            if not is_authenticated(self.headers):
+                self._set_headers("application/json", 401)
+                self.wfile.write(json.dumps({"ok": False, "error": "Unauthorized. Master Passkey required."}).encode("utf-8"))
+                return
             self._set_headers("application/json")
             from datetime import datetime
             now_dt = datetime.now()
@@ -338,7 +389,34 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
             self.send_error(404, "Endpoint Not Found")
 
     def do_POST(self):
-        if self.path == "/api/command":
+        if self.path == "/api/auth":
+            content_length = int(self.headers.get("Content-Length", 0))
+            post_data = self.rfile.read(content_length)
+            try:
+                payload = json.loads(post_data.decode("utf-8"))
+                passkey = payload.get("passkey", "").strip()
+                if passkey == get_configured_passkey():
+                    token = create_session_token()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.send_header("Set-Cookie", f"atlas_token={token}; Path=/; Max-Age=2592000; SameSite=Lax")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"ok": True, "token": token, "message": "Clearance verified. Welcome back, Naman."}).encode("utf-8"))
+                else:
+                    time.sleep(0.4)
+                    self._set_headers("application/json", 401)
+                    self.wfile.write(json.dumps({"ok": False, "error": "Invalid passkey. Access denied."}).encode("utf-8"))
+            except Exception as e:
+                self._set_headers("application/json", 400)
+                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode("utf-8"))
+
+        elif self.path == "/api/command":
+            if not is_authenticated(self.headers):
+                self._set_headers("application/json", 401)
+                self.wfile.write(json.dumps({"ok": False, "response": "🔒 Access Denied. Master passkey required to execute commands.", "error": "Unauthorized"}).encode("utf-8"))
+                return
+
             content_length = int(self.headers.get("Content-Length", 0))
             post_data = self.rfile.read(content_length)
             try:

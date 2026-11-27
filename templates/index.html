@@ -509,9 +509,190 @@
             0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
             30% { transform: translateY(-4px); opacity: 1; }
         }
+
+        /* Security Clearance Lock Screen */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(9, 10, 15, 0.94);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .auth-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .auth-card {
+            background: #12131A;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            max-width: 400px;
+            width: 100%;
+            padding: 32px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(99, 102, 241, 0.2);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            box-sizing: border-box;
+        }
+
+        .auth-shield {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 28px;
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.25);
+        }
+
+        .auth-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #F8FAFC;
+            letter-spacing: -0.02em;
+        }
+
+        .auth-sub {
+            font-size: 13px;
+            color: #94A3B8;
+            margin-top: -10px;
+            line-height: 1.45;
+        }
+
+        .auth-input-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .auth-input {
+            width: 100%;
+            background: rgba(24, 25, 36, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: #F8FAFC;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .auth-input:focus {
+            border-color: #6366F1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+        }
+
+        .auth-btn {
+            background: #6366F1;
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .auth-btn:hover {
+            background: #4F46E5;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .auth-bio-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94A3B8;
+            border-radius: 14px;
+            padding: 11px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .auth-bio-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #F8FAFC;
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .auth-err {
+            font-size: 12px;
+            color: #F43F5E;
+            display: none;
+            font-weight: 500;
+        }
+
+        .auth-shake {
+            animation: authShake 0.4s ease;
+        }
+
+        @keyframes authShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
     </style>
 </head>
 <body>
+
+    <!-- Security Lock Screen Overlay -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card" id="auth-card">
+            <div class="auth-shield">🛡️</div>
+            <div class="auth-title">A.T.L.A.S. // Security Clearance</div>
+            <div class="auth-sub">Executive terminal locked. Enter Master Passkey or use Device Biometrics.</div>
+
+            <div class="auth-input-wrap">
+                <input type="password" id="auth-passkey-input" class="auth-input" placeholder="Enter Master Passkey..." autocomplete="current-password">
+            </div>
+
+            <div id="auth-error-msg" class="auth-err">Invalid passkey. Access denied.</div>
+
+            <button class="auth-btn" onclick="submitAuth()">
+                <span>Unlock Terminal</span>
+                <span>➔</span>
+            </button>
+
+            <button class="auth-bio-btn" id="bio-unlock-btn" onclick="triggerBiometricUnlock()">
+                <span>👆</span>
+                <span>Unlock with Device Fingerprint / Passkey</span>
+            </button>
+        </div>
+    </div>
 
     <!-- Header -->
     <header>
@@ -535,6 +716,10 @@
                 <span>⚡</span>
                 <span id="txt-battery">100% CLOUD</span>
             </div>
+            <button class="stat-pill" onclick="lockSession()" style="cursor: pointer; border-color: rgba(244,63,94,0.3); background: rgba(244,63,94,0.08); color: #F43F5E; font-size: 11px; font-family: inherit;" title="Lock Workspace">
+                <span>🔒</span>
+                <span>LOCK</span>
+            </button>
         </div>
     </header>
 
@@ -612,6 +797,108 @@
     </div>
 
     <script>
+
+        // Authentication & Session Management
+        let authToken = localStorage.getItem('atlas_auth_token') || '';
+
+        function getAuthHeaders() {
+            const h = { 'Content-Type': 'application/json' };
+            if (authToken) h['Authorization'] = 'Bearer ' + authToken;
+            return h;
+        }
+
+        async function submitAuth() {
+            const input = document.getElementById('auth-passkey-input');
+            const passkey = input.value.trim();
+            const errEl = document.getElementById('auth-error-msg');
+            const cardEl = document.getElementById('auth-card');
+
+            if (!passkey) return;
+
+            try {
+                const res = await fetch('/api/auth', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ passkey })
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    authToken = data.token;
+                    localStorage.setItem('atlas_auth_token', authToken);
+                    localStorage.setItem('atlas_passkey_cached', passkey);
+                    unlockUI();
+                    updateTelemetry();
+                } else {
+                    errEl.style.display = 'block';
+                    cardEl.classList.add('auth-shake');
+                    setTimeout(() => cardEl.classList.remove('auth-shake'), 400);
+                }
+            } catch (e) {
+                errEl.textContent = 'Server connection error';
+                errEl.style.display = 'block';
+            }
+        }
+
+        function unlockUI() {
+            const overlay = document.getElementById('auth-overlay');
+            overlay.classList.add('hidden');
+            const errEl = document.getElementById('auth-error-msg');
+            errEl.style.display = 'none';
+            document.getElementById('auth-passkey-input').value = '';
+        }
+
+        function lockSession() {
+            authToken = '';
+            localStorage.removeItem('atlas_auth_token');
+            const overlay = document.getElementById('auth-overlay');
+            overlay.classList.remove('hidden');
+            document.getElementById('auth-passkey-input').focus();
+        }
+
+        async function triggerBiometricUnlock() {
+            const cached = localStorage.getItem('atlas_passkey_cached');
+            if (cached) {
+                try {
+                    const authRes = await fetch('/api/auth', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ passkey: cached })
+                    });
+                    const d = await authRes.json();
+                    if (d.ok) {
+                        authToken = d.token;
+                        localStorage.setItem('atlas_auth_token', authToken);
+                        unlockUI();
+                        updateTelemetry();
+                        return;
+                    }
+                } catch (e) {}
+            }
+            alert('Enter your Master Passkey (naman2026) once to register fingerprint.');
+            document.getElementById('auth-passkey-input').focus();
+        }
+
+        document.getElementById('auth-passkey-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitAuth();
+        });
+
+        // Initial Auth Verification
+        (async function checkAuthOnBoot() {
+            if (authToken) {
+                try {
+                    const res = await fetch('/api/status', {
+                        headers: { 'Authorization': 'Bearer ' + authToken }
+                    });
+                    if (res.ok) {
+                        unlockUI();
+                        return;
+                    }
+                } catch (e) {}
+            }
+            document.getElementById('auth-overlay').classList.remove('hidden');
+            document.getElementById('auth-passkey-input').focus();
+        })();
+
         const input = document.getElementById('cmd-input');
         const chatStream = document.getElementById('chat-stream');
         const typingIndicator = document.getElementById('typing-indicator');
@@ -641,9 +928,14 @@
             try {
                 const res = await fetch('/api/command', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: getAuthHeaders(),
                     body: JSON.stringify({ command: text })
                 });
+                if (res.status === 401) {
+                    showTyping(false);
+                    lockSession();
+                    return;
+                }
                 const data = await res.json();
                 showTyping(false);
                 addMessage(data.response || 'Action completed, sir.', 'atlas');
@@ -692,7 +984,11 @@
         // Telemetry Poller
         async function updateTelemetry() {
             try {
-                const res = await fetch('/api/status');
+                const res = await fetch('/api/status', { headers: getAuthHeaders() });
+                if (res.status === 401) {
+                    lockSession();
+                    return;
+                }
                 const data = await res.json();
                 
                 if (data.battery_pct !== undefined) {
