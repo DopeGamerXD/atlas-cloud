@@ -510,16 +510,16 @@
             30% { transform: translateY(-4px); opacity: 1; }
         }
 
-        /* Security Clearance Lock Screen */
+        /* Biometric Clearance Lock Screen */
         .auth-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(9, 10, 15, 0.94);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
+            background: rgba(8, 9, 14, 0.95);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
             z-index: 99999;
             display: flex;
             align-items: center;
@@ -536,46 +536,163 @@
         }
 
         .auth-card {
-            background: #12131A;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 24px;
-            max-width: 400px;
+            background: #111219;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            max-width: 390px;
             width: 100%;
-            padding: 32px 24px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(99, 102, 241, 0.2);
+            padding: 34px 24px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(99, 102, 241, 0.22);
             text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            align-items: center;
+            gap: 16px;
             box-sizing: border-box;
+            position: relative;
         }
 
-        .auth-shield {
-            width: 58px;
-            height: 58px;
-            border-radius: 18px;
-            background: rgba(99, 102, 241, 0.12);
-            border: 1px solid rgba(99, 102, 241, 0.35);
+        .bio-scanner-btn {
+            position: relative;
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(17, 18, 25, 0.95) 70%);
+            border: 1.5px solid rgba(99, 102, 241, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto;
-            font-size: 28px;
-            box-shadow: 0 0 25px rgba(99, 102, 241, 0.25);
+            cursor: pointer;
+            box-shadow: 0 0 32px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 4px auto;
+        }
+
+        .bio-scanner-btn:hover, .bio-scanner-btn:active {
+            transform: scale(1.06);
+            border-color: rgba(99, 102, 241, 0.8);
+            box-shadow: 0 0 45px rgba(99, 102, 241, 0.55);
+        }
+
+        .bio-scanner-rings {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(99, 102, 241, 0.35);
+            animation: rotateRings 14s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotateRings {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bio-pulse-wave {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.5px solid rgba(99, 102, 241, 0.6);
+            animation: bioPulse 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bioPulse {
+            0% { transform: scale(0.92); opacity: 0.85; }
+            50% { transform: scale(1.35); opacity: 0.2; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+
+        .bio-fingerprint-svg {
+            width: 44px;
+            height: 44px;
+            color: #818CF8;
+            filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.7));
+            z-index: 2;
         }
 
         .auth-title {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
             color: #F8FAFC;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.01em;
+            margin-top: 2px;
         }
 
         .auth-sub {
             font-size: 13px;
             color: #94A3B8;
-            margin-top: -10px;
             line-height: 1.45;
+            max-width: 280px;
+            margin: -6px auto 4px auto;
+        }
+
+        .bio-primary-btn {
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+        }
+
+        .bio-primary-btn:hover {
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .auth-err {
+            font-size: 12px;
+            color: #F43F5E;
+            display: none;
+            font-weight: 500;
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.25);
+            padding: 8px 12px;
+            border-radius: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .auth-backup-section {
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 14px;
+            margin-top: 2px;
+        }
+
+        .backup-toggle-btn {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+            font-family: inherit;
+        }
+
+        .backup-toggle-btn:hover {
+            color: #F8FAFC;
+        }
+
+        .backup-drawer {
+            margin-top: 12px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
         }
 
         .auth-input-wrap {
@@ -588,9 +705,9 @@
             background: rgba(24, 25, 36, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 14px;
-            padding: 14px 16px;
+            padding: 13px 16px;
             color: #F8FAFC;
-            font-size: 15px;
+            font-size: 14px;
             font-family: inherit;
             outline: none;
             transition: all 0.2s ease;
@@ -604,56 +721,25 @@
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
         }
 
-        .auth-btn {
-            background: #6366F1;
-            color: #ffffff;
-            border: none;
-            border-radius: 14px;
-            padding: 13px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-        }
-
-        .auth-btn:hover {
-            background: #4F46E5;
-            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
-        }
-
-        .auth-bio-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #94A3B8;
+        .auth-pass-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #F8FAFC;
             border-radius: 14px;
             padding: 11px;
             font-size: 13px;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s ease;
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            width: 100%;
+            gap: 6px;
+            transition: all 0.2s ease;
         }
 
-        .auth-bio-btn:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #F8FAFC;
-            border-color: rgba(255, 255, 255, 0.16);
-        }
-
-        .auth-err {
-            font-size: 12px;
-            color: #F43F5E;
-            display: none;
-            font-weight: 500;
+        .auth-pass-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
         }
 
         .auth-shake {
@@ -672,25 +758,50 @@
     <!-- Security Lock Screen Overlay -->
     <div id="auth-overlay" class="auth-overlay">
         <div class="auth-card" id="auth-card">
-            <div class="auth-shield">🛡️</div>
-            <div class="auth-title">A.T.L.A.S. // Security Clearance</div>
-            <div class="auth-sub">Executive terminal locked. Enter Master Passkey or use Device Biometrics.</div>
-
-            <div class="auth-input-wrap">
-                <input type="password" id="auth-passkey-input" class="auth-input" placeholder="Enter Master Passkey..." autocomplete="current-password">
+            <!-- Pulsing Biometric Hero -->
+            <div class="bio-scanner-btn" id="bio-scanner-btn" onclick="triggerBiometricUnlock()" title="Touch to authenticate">
+                <div class="bio-pulse-wave"></div>
+                <div class="bio-scanner-rings"></div>
+                <svg class="bio-fingerprint-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                    <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                    <path d="M2 12a10 10 0 0 1 18-6"/>
+                    <path d="M2 16h.01"/>
+                    <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                    <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                    <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                </svg>
             </div>
 
-            <div id="auth-error-msg" class="auth-err">Invalid passkey. Access denied.</div>
+            <div class="auth-title">A.T.L.A.S. // BIOMETRIC PASS</div>
+            <div class="auth-sub" id="bio-status-text">Touch fingerprint sensor to unlock executive workspace.</div>
 
-            <button class="auth-btn" onclick="submitAuth()">
-                <span>Unlock Terminal</span>
-                <span>➔</span>
-            </button>
-
-            <button class="auth-bio-btn" id="bio-unlock-btn" onclick="triggerBiometricUnlock()">
+            <!-- Main One-Touch Biometric Button -->
+            <button class="bio-primary-btn" id="bio-main-btn" onclick="triggerBiometricUnlock()">
                 <span>👆</span>
-                <span>Unlock with Device Fingerprint / Passkey</span>
+                <span id="bio-btn-label">Touch Fingerprint to Unlock</span>
             </button>
+
+            <div id="auth-error-msg" class="auth-err"></div>
+
+            <!-- Collapsible Master Passkey Backup Drawer -->
+            <div class="auth-backup-section">
+                <button type="button" class="backup-toggle-btn" onclick="toggleBackupDrawer()">
+                    <span id="backup-caret">▸</span>
+                    <span>Use Master Passkey instead</span>
+                </button>
+                <div id="backup-drawer" class="backup-drawer">
+                    <div class="auth-input-wrap">
+                        <input type="password" id="auth-passkey-input" class="auth-input" placeholder="Enter Master Passkey..." autocomplete="current-password">
+                    </div>
+                    <button class="auth-pass-btn" onclick="submitAuth()">
+                        <span>Unlock with Passkey</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -807,6 +918,49 @@
             return h;
         }
 
+        // Buffer <-> Base64URL Conversion Helpers for WebAuthn
+        function base64urlToBuffer(base64url) {
+            let base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4) {
+                base64 += '=';
+            }
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function bufferToBase64url(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function toggleBackupDrawer() {
+            const drawer = document.getElementById('backup-drawer');
+            const caret = document.getElementById('backup-caret');
+            if (drawer.style.display === 'flex') {
+                drawer.style.display = 'none';
+                caret.textContent = '▸';
+            } else {
+                drawer.style.display = 'flex';
+                caret.textContent = '▾';
+                document.getElementById('auth-passkey-input').focus();
+            }
+        }
+
+        function showBackupDrawer() {
+            const drawer = document.getElementById('backup-drawer');
+            const caret = document.getElementById('backup-caret');
+            drawer.style.display = 'flex';
+            caret.textContent = '▾';
+        }
+
         async function submitAuth() {
             const input = document.getElementById('auth-passkey-input');
             const passkey = input.value.trim();
@@ -825,16 +979,16 @@
                 if (res.ok && data.ok) {
                     authToken = data.token;
                     localStorage.setItem('atlas_auth_token', authToken);
-                    localStorage.setItem('atlas_passkey_cached', passkey);
                     unlockUI();
                     updateTelemetry();
                 } else {
+                    errEl.textContent = data.error || 'Invalid master passkey. Access denied.';
                     errEl.style.display = 'block';
                     cardEl.classList.add('auth-shake');
                     setTimeout(() => cardEl.classList.remove('auth-shake'), 400);
                 }
             } catch (e) {
-                errEl.textContent = 'Server connection error';
+                errEl.textContent = 'Server connection error.';
                 errEl.style.display = 'block';
             }
         }
@@ -845,6 +999,8 @@
             const errEl = document.getElementById('auth-error-msg');
             errEl.style.display = 'none';
             document.getElementById('auth-passkey-input').value = '';
+            const statusEl = document.getElementById('bio-status-text');
+            if (statusEl) statusEl.textContent = 'Touch fingerprint sensor to unlock executive workspace.';
         }
 
         function lockSession() {
@@ -852,30 +1008,145 @@
             localStorage.removeItem('atlas_auth_token');
             const overlay = document.getElementById('auth-overlay');
             overlay.classList.remove('hidden');
-            document.getElementById('auth-passkey-input').focus();
+            const errEl = document.getElementById('auth-error-msg');
+            errEl.style.display = 'none';
         }
 
         async function triggerBiometricUnlock() {
-            const cached = localStorage.getItem('atlas_passkey_cached');
-            if (cached) {
-                try {
-                    const authRes = await fetch('/api/auth', {
+            const errEl = document.getElementById('auth-error-msg');
+            const statusEl = document.getElementById('bio-status-text');
+            const cardEl = document.getElementById('auth-card');
+            const btnLabel = document.getElementById('bio-btn-label');
+            errEl.style.display = 'none';
+
+            if (!window.PublicKeyCredential) {
+                showBackupDrawer();
+                errEl.textContent = 'Device does not support biometrics. Please use Master Passkey.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                statusEl.textContent = 'Connecting to biometric core...';
+                const optRes = await fetch('/api/webauthn/login-options');
+                if (!optRes.ok) throw new Error('Security core unavailable');
+                const optData = await optRes.json();
+
+                // If no passkey registered yet on server, create and register it now
+                if (!optData.has_registered) {
+                    statusEl.textContent = 'Touch fingerprint sensor to set up Biometric Pass...';
+                    if (btnLabel) btnLabel.textContent = 'Touch Sensor to Register';
+
+                    const regRes = await fetch('/api/webauthn/register-options');
+                    const regData = await regRes.json();
+
+                    const createOpts = {
+                        publicKey: {
+                            challenge: base64urlToBuffer(regData.challenge),
+                            rp: {
+                                name: "A.T.L.A.S. Executive OS",
+                                id: window.location.hostname
+                            },
+                            user: {
+                                id: new TextEncoder().encode("naman_operator"),
+                                name: "naman@atlas",
+                                displayName: "Naman"
+                            },
+                            pubKeyCredParams: [
+                                { alg: -7, type: "public-key" },
+                                { alg: -257, type: "public-key" }
+                            ],
+                            authenticatorSelection: {
+                                authenticatorAttachment: "platform",
+                                userVerification: "required",
+                                residentKey: "preferred"
+                            },
+                            timeout: 60000
+                        }
+                    };
+
+                    const cred = await navigator.credentials.create(createOpts);
+                    if (!cred) throw new Error('Biometric setup was cancelled');
+
+                    const regVerify = await fetch('/api/webauthn/register-verify', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ passkey: cached })
+                        body: JSON.stringify({
+                            id: cred.id,
+                            rawId: bufferToBase64url(cred.rawId),
+                            type: cred.type
+                        })
                     });
-                    const d = await authRes.json();
-                    if (d.ok) {
-                        authToken = d.token;
+
+                    const vData = await regVerify.json();
+                    if (vData.ok && vData.token) {
+                        authToken = vData.token;
                         localStorage.setItem('atlas_auth_token', authToken);
                         unlockUI();
                         updateTelemetry();
                         return;
+                    } else {
+                        throw new Error(vData.error || 'Registration failed');
                     }
-                } catch (e) {}
+                }
+
+                // Normal Login Verification
+                statusEl.textContent = 'Touch fingerprint sensor now...';
+                if (btnLabel) btnLabel.textContent = 'Touch Fingerprint Sensor';
+
+                const getOpts = {
+                    publicKey: {
+                        challenge: base64urlToBuffer(optData.challenge),
+                        rpId: window.location.hostname,
+                        userVerification: "required",
+                        timeout: 60000
+                    }
+                };
+
+                if (optData.allowCredentials && optData.allowCredentials.length > 0) {
+                    getOpts.publicKey.allowCredentials = optData.allowCredentials.map(c => ({
+                        id: base64urlToBuffer(c.id),
+                        type: 'public-key'
+                    }));
+                }
+
+                const assertion = await navigator.credentials.get(getOpts);
+                if (!assertion) throw new Error('Biometric verification cancelled');
+
+                const loginVerify = await fetch('/api/webauthn/login-verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: assertion.id,
+                        rawId: bufferToBase64url(assertion.rawId),
+                        type: assertion.type
+                    })
+                });
+
+                const verifyData = await loginVerify.json();
+                if (verifyData.ok && verifyData.token) {
+                    authToken = verifyData.token;
+                    localStorage.setItem('atlas_auth_token', authToken);
+                    unlockUI();
+                    updateTelemetry();
+                } else {
+                    throw new Error(verifyData.error || 'Biometric pass rejected');
+                }
+
+            } catch (err) {
+                console.warn('WebAuthn Error:', err);
+                statusEl.textContent = 'Touch fingerprint sensor to unlock executive workspace.';
+                if (btnLabel) btnLabel.textContent = 'Touch Fingerprint to Unlock';
+
+                if (err.name === 'NotAllowedError') {
+                    errEl.textContent = 'Biometric request dismissed. Tap again or use Master Passkey.';
+                } else {
+                    errEl.textContent = err.message || 'Biometric verification failed.';
+                }
+                errEl.style.display = 'block';
+                cardEl.classList.add('auth-shake');
+                setTimeout(() => cardEl.classList.remove('auth-shake'), 400);
             }
-            alert('Enter your Master Passkey (naman2026) once to register fingerprint.');
-            document.getElementById('auth-passkey-input').focus();
         }
 
         document.getElementById('auth-passkey-input').addEventListener('keydown', (e) => {
@@ -896,7 +1167,6 @@
                 } catch (e) {}
             }
             document.getElementById('auth-overlay').classList.remove('hidden');
-            document.getElementById('auth-passkey-input').focus();
         })();
 
         const input = document.getElementById('cmd-input');

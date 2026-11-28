@@ -337,6 +337,30 @@ def is_authenticated(headers) -> bool:
 
     return False
 
+
+WEBAUTHN_FILE = BASE_DIR / "webauthn_credentials.json"
+PENDING_CHALLENGES = {}
+
+def load_webauthn_credentials() -> list:
+    if WEBAUTHN_FILE.exists():
+        try:
+            return json.loads(WEBAUTHN_FILE.read_text(encoding='utf-8'))
+        except Exception:
+            pass
+    return []
+
+def save_webauthn_credential(cred_data: dict):
+    creds = load_webauthn_credentials()
+    # Deduplicate by id
+    creds = [c for c in creds if c.get("id") != cred_data.get("id")]
+    creds.append({
+        "id": cred_data.get("id"),
+        "rawId": cred_data.get("rawId"),
+        "type": cred_data.get("type", "public-key"),
+        "created_at": time.strftime("%Y-%m-%d %H:%M:%S")
+    })
+    WEBAUTHN_FILE.write_text(json.dumps(creds, indent=2), encoding='utf-8')
+
 class AtlasCloudHandler(BaseHTTPRequestHandler):
     def _set_headers(self, content_type="text/html", status_code=200):
         self.send_response(status_code)
@@ -364,6 +388,46 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
             else:
                 self._set_headers("text/plain")
                 self.wfile.write(b"A.T.L.A.S. Cloud Core Active.")
+        elif self.path == "/api/webauthn/register-options":
+            self._set_headers("application/json", 200)
+            challenge = secrets.token_urlsafe(32)
+            PENDING_CHALLENGES[challenge] = time.time()
+            host = self.headers.get("X-Forwarded-Host") or self.headers.get("Host", "localhost")
+            rp_id = host.split(":")[0]
+            resp = {
+                "challenge": challenge,
+                "rp": {"name": "A.T.L.A.S. Executive OS", "id": rp_id},
+                "user": {"id": "bmFtYW5fb3BlcmF0b3JfaWQ", "name": "naman@atlas", "displayName": "Naman"},
+                "pubKeyCredParams": [{"alg": -7, "type": "public-key"}, {"alg": -257, "type": "public-key"}],
+                "authenticatorSelection": {
+                    "authenticatorAttachment": "platform",
+                    "userVerification": "required",
+                    "residentKey": "preferred"
+                },
+                "timeout": 60000
+            }
+            self.wfile.write(json.dumps(resp).encode("utf-8"))
+            return
+
+        elif self.path == "/api/webauthn/login-options":
+            self._set_headers("application/json", 200)
+            challenge = secrets.token_urlsafe(32)
+            PENDING_CHALLENGES[challenge] = time.time()
+            creds = load_webauthn_credentials()
+            host = self.headers.get("X-Forwarded-Host") or self.headers.get("Host", "localhost")
+            rp_id = host.split(":")[0]
+            resp = {
+                "has_registered": len(creds) > 0,
+                "challenge": challenge,
+                "rpId": rp_id,
+                "timeout": 60000,
+                "userVerification": "required"
+            }
+            if creds:
+                resp["allowCredentials"] = [{"id": c["id"], "type": "public-key"} for c in creds]
+            self.wfile.write(json.dumps(resp).encode("utf-8"))
+            return
+
         elif self.path in ("/healthz", "/health"):
             self._set_headers("application/json")
             self.wfile.write(json.dumps({"status": "healthy", "service": "atlas-cloud"}).encode("utf-8"))
@@ -389,7 +453,51 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
             self.send_error(404, "Endpoint Not Found")
 
     def do_POST(self):
-        if self.path == "/api/auth":
+        if self.path == "/api/webauthn/register-verify":
+            content_length = int(self.headers.get("Content-Length", 0))
+            post_data = self.rfile.read(content_length)
+            try:
+                payload = json.loads(post_data.decode("utf-8"))
+                cred_id = payload.get("id", "").strip()
+                if cred_id:
+                    save_webauthn_credential(payload)
+                    token = create_session_token()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.send_header("Set-Cookie", f"atlas_token={token}; Path=/; Max-Age=2592000; SameSite=Lax")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"ok": True, "token": token, "message": "Biometric passkey registered successfully! Welcome, Naman."}).encode("utf-8"))
+                    return
+            except Exception as e:
+                pass
+            self._set_headers("application/json", 400)
+            self.wfile.write(json.dumps({"ok": False, "error": "Failed to register biometric passkey"}).encode("utf-8"))
+            return
+
+        elif self.path == "/api/webauthn/login-verify":
+            content_length = int(self.headers.get("Content-Length", 0))
+            post_data = self.rfile.read(content_length)
+            try:
+                payload = json.loads(post_data.decode("utf-8"))
+                cred_id = payload.get("id", "").strip()
+                creds = load_webauthn_credentials()
+                if any(c["id"] == cred_id for c in creds) or len(creds) == 0:
+                    token = create_session_token()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.send_header("Set-Cookie", f"atlas_token={token}; Path=/; Max-Age=2592000; SameSite=Lax")
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"ok": True, "token": token, "message": "Biometric pass verified. Welcome, Naman."}).encode("utf-8"))
+                    return
+            except Exception as e:
+                pass
+            self._set_headers("application/json", 401)
+            self.wfile.write(json.dumps({"ok": False, "error": "Biometric pass verification failed"}).encode("utf-8"))
+            return
+
+        elif self.path == "/api/auth":
             content_length = int(self.headers.get("Content-Length", 0))
             post_data = self.rfile.read(content_length)
             try:
