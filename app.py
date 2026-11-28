@@ -228,6 +228,8 @@ def execute_command(cmd: str) -> str:
 # -------------------------------------------------------------
 # Telegram Polling Uplink (Background Worker)
 # -------------------------------------------------------------
+AUTHENTICATED_TELEGRAM_CHATS = set()
+
 def telegram_worker():
     token = get_telegram_token()
     if not token:
@@ -249,6 +251,7 @@ def telegram_worker():
                     msg = update.get("message", {})
                     chat_id = msg.get("chat", {}).get("id")
                     text = msg.get("text", "").strip()
+                    message_id = msg.get("message_id")
 
                     if not chat_id or not text:
                         continue
@@ -258,8 +261,43 @@ def telegram_worker():
                         print(f"[TELEGRAM ALERT] Intruder unauthorized access attempt: {chat_id}")
                         continue
 
-                    # Execute command
-                    reply = execute_command(text)
+                    # Master Password Authentication Gate
+                    expected_pass = get_configured_passkey()
+                    if text.lower() in ["/lock", "/logout"]:
+                        AUTHENTICATED_TELEGRAM_CHATS.discard(chat_id)
+                        reply = "🔒 *A.T.L.A.S. Terminal Locked*\n\nExecutive session terminated. Please enter your master password to unlock."
+                    elif chat_id not in AUTHENTICATED_TELEGRAM_CHATS:
+                        cleaned = text.strip()
+                        entered_pass = ""
+                        if cleaned == expected_pass:
+                            entered_pass = cleaned
+                        elif cleaned.lower().startswith(("/auth ", "/login ", "/unlock ", "/pass ")):
+                            parts = cleaned.split(" ", 1)
+                            if len(parts) > 1:
+                                entered_pass = parts[1].strip()
+
+                        if entered_pass:
+                            # Auto-delete user's password message for privacy
+                            try:
+                                d_req = urllib.request.Request(
+                                    f"https://api.telegram.org/bot{token}/deleteMessage",
+                                    data=json.dumps({"chat_id": chat_id, "message_id": message_id}).encode("utf-8"),
+                                    headers={"Content-Type": "application/json"}
+                                )
+                                urllib.request.urlopen(d_req, timeout=5)
+                            except Exception:
+                                pass
+
+                            if entered_pass == expected_pass:
+                                AUTHENTICATED_TELEGRAM_CHATS.add(chat_id)
+                                reply = "🛡️ *A.T.L.A.S. Security Clearance Granted*\n\nWelcome back, Naman. Cloud uplink authenticated.\nNeural command matrix is online.\n\n_Tip: Send `/lock` at any time to secure this terminal._"
+                            else:
+                                reply = "❌ *Access Denied: Incorrect Password*\n\nPlease reply with the valid master password to unlock."
+                        else:
+                            reply = "🔒 *A.T.L.A.S. Executive Terminal Locked*\n\nPlease reply with your master password to authenticate.\n\n_Example: `naman2026` or `/auth naman2026`_"
+                    else:
+                        # Authenticated owner: execute command
+                        reply = execute_command(text)
 
                     # Send reply back to Telegram
                     send_url = f"https://api.telegram.org/bot{token}/sendMessage"
@@ -276,7 +314,6 @@ def telegram_worker():
                         )
                         urllib.request.urlopen(s_req, timeout=10)
                     except urllib.error.HTTPError:
-                        # Fallback without markdown formatting if Telegram parser rejects
                         send_payload.pop("parse_mode", None)
                         s_req = urllib.request.Request(
                             send_url,
@@ -285,8 +322,14 @@ def telegram_worker():
                         )
                         urllib.request.urlopen(s_req, timeout=10)
 
-        except Exception as e:
-            time.sleep(4)
+        except urllib.error.HTTPError as he:
+            if he.code == 409:
+                # Standby backoff when local Termux bot is active
+                time.sleep(30)
+            else:
+                time.sleep(5)
+        except Exception:
+            time.sleep(5)
 
 # -------------------------------------------------------------
 # Executive Web HUD HTTP Server
