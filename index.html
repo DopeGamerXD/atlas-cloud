@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sovereign Capital — Private Media House & Intelligence Network</title>
+  <meta name="description" content="An elite private media house and intelligence network for ambitious founders, operators, and wealth builders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --surface: #12161f;
+      --surface-elevated: #181d28;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: #10b981;
+      --text-main: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.18);
+      --gold: #f59e0b;
+      --gold-glow: rgba(245, 158, 11, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 100% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 17, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      box-shadow: 0 0 16px var(--emerald-glow);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn-nav {
+      background: var(--surface-elevated);
+      color: #fff !important;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: all 0.2s;
+    }
+    .btn-nav:hover {
+      border-color: var(--emerald);
+      box-shadow: 0 0 15px var(--emerald-glow);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 4rem;
+      text-align: center;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 1.5rem;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.25rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #fff 50%, var(--emerald) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: #0b0d11;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 20px var(--emerald-glow);
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.35);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: #fff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: var(--surface-elevated);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      margin: 3.5rem 0 5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .stat-lbl {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+    }
+
+    /* Section Header */
+    .section-head {
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    .section-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Video Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 6rem;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-card:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .video-preview-box {
+      width: 100%;
+      height: 220px;
+      background: #06080b;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+    .play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b0d11;
+      font-size: 1.2rem;
+      box-shadow: 0 0 20px var(--emerald-glow);
+    }
+    .video-info {
+      padding: 1.25rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .video-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--emerald);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .video-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+    .video-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+    .video-link:hover { color: var(--emerald); }
+
+    /* Vault / Affiliate Matrix */
+    .vault-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3.5rem 2.5rem;
+      margin-bottom: 6rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .tool-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .tool-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+    }
+    .tool-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .tool-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .tool-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .tool-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    /* About Section */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      margin-bottom: 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .about-card { grid-template-columns: 1fr; }
+    }
+    .about-text h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .pillar-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+    }
+    .pillar-title {
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pillar-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Contact Form */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      max-width: 650px;
+      margin: 0 auto 6rem;
+      text-align: center;
+    }
+    .contact-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-card p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    .form-group {
+      text-align: left;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: var(--emerald); }
+    textarea.form-input { resize: vertical; min-height: 100px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge">SC</span>
+        <span>SOVEREIGN CAPITAL</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#showcase">Content</a>
+        <a href="#vault">Curated Vault</a>
+        <a href="#contact" class="btn-nav">Partner With Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge-pill">
+        <span class="pulse-dot"></span>
+        <span>Autonomous Intelligence & Media Network</span>
+      </div>
+      <h1>The Operating System for <span>Asymmetric Wealth</span></h1>
+      <p>
+        An elite private media house and intelligence network. We decode the exact mental models, business frameworks, and ruthless discipline of the world’s top 1% builders and titans.
+      </p>
+      <div class="hero-cta">
+        <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="btn-primary">
+          Watch on YouTube
+        </a>
+        <a href="https://t.me/atlasai_agentt_bot" target="_blank" class="btn-secondary">
+          Join VIP Intelligence Telegram
+        </a>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div>
+          <div class="stat-val">300k+</div>
+          <div class="stat-lbl">Monthly Impressions</div>
+        </div>
+        <div>
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">High-Signal & Fluff-Free</div>
+        </div>
+        <div>
+          <div class="stat-val">Top 1%</div>
+          <div class="stat-lbl">Founder & Investor Insights</div>
+        </div>
+        <div>
+          <div class="stat-val">24/7</div>
+          <div class="stat-lbl">Autonomous Operation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Showcase -->
+  <section id="showcase" class="container">
+    <div class="section-head">
+      <h2>Recent Executive Briefs</h2>
+      <p>High-retention breakdowns of high-stakes negotiations, deal structures, and wealth psychology.</p>
+    </div>
+
+    <div class="showcase-grid">
+      <!-- Card 1 -->
+      <div class="video-card">
+        <div class="video-preview-box" style="background: radial-gradient(circle, #1a2233 0%, #0c1017 100%);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <div>
+            <div class="video-tag">Wealth Framework</div>
+            <div class="video-title">Warren Buffett’s Brutal Career Truth: Why Effort Without Leverage Keeps You Broke</div>
+          </div>
+          <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
+            Watch Short →
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="video-card">
+        <div class="video-preview-box" style="background: radial-gradient(circle, #241d2d 0%, #0e0a14 100%);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <div>
+            <div class="video-tag">Psychology of Scale</div>
+            <div class="video-title">Why Easy Goals Are A Trap: How Elite Operators Set Asymmetric Targets</div>
+          </div>
+          <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
+            Watch Short →
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="video-card">
+        <div class="video-preview-box" style="background: radial-gradient(circle, #13271f 0%, #08120e 100%);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <div>
+            <div class="video-tag">Boring Business Empires</div>
+            <div class="video-title">Why Unsexy Monopolies Make Millions: The Main Street Cash Flow Blueprint</div>
+          </div>
+          <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
+            Watch Short →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Vault (Affiliate Hub) -->
+  <section id="vault" class="container">
+    <div class="vault-section">
+      <div class="section-head">
+        <h2>The Sovereign Curated Vault</h2>
+        <p>The institutional software stack and toolkits recommended by our research analysts.</p>
+      </div>
+
+      <div class="tools-grid">
+        <a href="https://skool.com" target="_blank" class="tool-card">
+          <div class="tool-icon">🏛️</div>
+          <div class="tool-name">Skool Communities</div>
+          <div class="tool-desc">The high-retention infrastructure used by titans to monetize recurring digital communities.</div>
+          <span class="tool-badge">Essential Foundation</span>
+        </a>
+
+        <a href="https://notion.so" target="_blank" class="tool-card">
+          <div class="tool-icon">⚡</div>
+          <div class="tool-name">Notion Business OS</div>
+          <div class="tool-desc">Centralized knowledge systems, company wikis, and high-leverage operating dashboards.</div>
+          <span class="tool-badge">Productivity Standard</span>
+        </a>
+
+        <a href="https://make.com" target="_blank" class="tool-card">
+          <div class="tool-icon">🤖</div>
+          <div class="tool-name">Make.com Automation</div>
+          <div class="tool-desc">Zero-code workflow orchestration replacing expensive agency retainers with autonomous AI pipelines.</div>
+          <span class="tool-badge">Scale & Leverage</span>
+        </a>
+
+        <a href="https://tradingview.com" target="_blank" class="tool-card">
+          <div class="tool-icon">📈</div>
+          <div class="tool-name">TradingView Advanced</div>
+          <div class="tool-desc">Institutional-grade market charting and macro analysis software for modern allocators.</div>
+          <span class="tool-badge">Market Analysis</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container">
+    <div class="about-card">
+      <div class="about-text">
+        <h3>Institutional Discipline. Ruthless Execution.</h3>
+        <p>
+          Sovereign Capital was formed as a decentralized intelligence house to distill complex corporate playbooks into rapid, actionable frameworks for modern founders.
+        </p>
+        <p>
+          We reject surface-level hustle culture. Instead, we dissect balance sheets, asymmetric bets, and cognitive resilience from titans who built 8 and 9-figure enterprises from first principles.
+        </p>
+      </div>
+      <div class="about-pillars">
+        <div class="pillar-item">
+          <div class="pillar-title">🎯 The 1% Standard</div>
+          <div class="pillar-desc">Only high-signal tactics that withstand market cycles and competitive pressure.</div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-title">⏳ Total Autonomy</div>
+          <div class="pillar-desc">Real wealth is the freedom to control your calendar, mind, and balance sheet.</div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-title">⚙️ Asymmetric Leverage</div>
+          <div class="pillar-desc">Using software, media, and capital to produce outsized enterprise returns.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner / Sponsor Form -->
+  <section id="contact" class="container">
+    <div class="contact-card">
+      <h2>Partner With Sovereign Capital</h2>
+      <p>For brand sponsorships, syndicate inquiries, or distribution licensing.</p>
+
+      <form onsubmit="event.preventDefault(); alert('Inquiry received. The Sovereign Capital editorial team will review and respond within 24 hours.');">
+        <div class="form-group">
+          <label>Full Name / Company</label>
+          <input type="text" class="form-input" placeholder="e.g. Atlas Ventures" required>
+        </div>
+        <div class="form-group">
+          <label>Work Email</label>
+          <input type="email" class="form-input" placeholder="founder@company.com" required>
+        </div>
+        <div class="form-group">
+          <label>Inquiry Type</label>
+          <select class="form-input">
+            <option>Brand Sponsorship / Integration</option>
+            <option>Content Syndication Licensing</option>
+            <option>Affiliate & Strategic Partnership</option>
+            <option>General Media Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Proposal / Message</label>
+          <textarea class="form-input" placeholder="Briefly describe your brand and proposal..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">
+          Submit Inquiry
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#showcase">Content</a>
+        <a href="#vault">Curated Vault</a>
+        <a href="https://www.youtube.com/@sovereign_capitall" target="_blank">YouTube</a>
+        <a href="https://t.me/atlasai_agentt_bot" target="_blank">Telegram</a>
+      </div>
+      <p>© 2026 Sovereign Capital Media. All rights reserved. Registered private digital publication.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
