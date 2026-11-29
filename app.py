@@ -449,6 +449,31 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
                 self._set_headers("text/plain")
                 self.wfile.write(b"A.T.L.A.S. Executive OS Active.")
                 return
+        
+        elif self.path.startswith("/api/voice"):
+            # Instant Assistant / Webhook endpoint: /api/voice?q=your+command&key=naman2026
+            from urllib.parse import urlparse, parse_qs
+            parsed = urlparse(self.path)
+            params = parse_qs(parsed.query)
+            q = params.get("q", [""])[0].strip()
+            key = params.get("key", [""])[0].strip()
+            expected_passkey = get_configured_passkey()
+            
+            if key != expected_passkey:
+                self._set_headers("text/plain", 401)
+                self.wfile.write(b"Access Denied. Invalid key.")
+                return
+                
+            if not q:
+                self._set_headers("text/plain", 200)
+                self.wfile.write(b"Atlas is ready. Pass your query with ?q=your_command")
+                return
+                
+            reply = execute_command(q)
+            self._set_headers("text/plain", 200)
+            self.wfile.write(reply.encode("utf-8"))
+            return
+
         elif self.path == "/api/webauthn/register-options":
             self._set_headers("application/json", 200)
             challenge = secrets.token_urlsafe(32)
