@@ -1095,6 +1095,11 @@
         }
 
     </style>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ATLAS">
+    <link rel="apple-touch-icon" href="/icon.png">
 </head>
 <body>
 
@@ -1210,6 +1215,21 @@
                     <span>↗</span>
                 </a>
             </nav>
+
+            
+                <a class="sidebar-nav-item" href="javascript:void(0)" onclick="toggleSettingsModal()">
+                    <div class="sidebar-item-left">
+                        <span>⚙️</span>
+                        <span>Settings</span>
+                    </div>
+                </a>
+                <a class="sidebar-nav-item" href="javascript:void(0)" onclick="triggerHelpAntigem()">
+                    <div class="sidebar-item-left">
+                        <span>🆘</span>
+                        <span>Help (Antigem)</span>
+                    </div>
+                    <span class="sidebar-badge" style="background: rgba(99,102,241,0.2); color: #818CF8; border-color: rgba(99,102,241,0.35);">Open</span>
+                </a>
 
             <div class="sidebar-footer">
                 <div class="sidebar-section-title">Security & Session</div>
@@ -1955,5 +1975,56 @@
     </script>
     </div><!-- /.app-main-content -->
     </div><!-- /.app-layout -->
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" style="display: none; position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.7); backdrop-filter: blur(16px); align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: rgba(18, 24, 38, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.7); display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 20px;">⚙️</span>
+                    <h2 style="font-size: 16px; font-weight: 700;">Executive Settings</h2>
+                </div>
+                <button onclick="toggleSettingsModal()" style="background: transparent; border: none; color: #94A3B8; font-size: 20px; cursor: pointer;">✕</button>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+                <div style="background: rgba(255,255,255,0.04); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+                    <div style="font-weight: 600; color: #10B981; margin-bottom: 4px;">🧠 Multi-Model AI Swarm</div>
+                    <div style="color: #94A3B8; font-size: 11px;">Active Models: Gemini Flash Lite, Gemini 3.5 Flash Lite, Gemma 4, Gemini 3.1. Automatic sub-second failover.</div>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.04); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+                    <div style="font-weight: 600; color: #6366F1; margin-bottom: 4px;">🎙️ Wake Word Control</div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px;">
+                        <span style="color: #94A3B8;">Voice Detection (Hey Atlas)</span>
+                        <button onclick="toggleWakeWordListener()" class="stat-pill" style="cursor: pointer; padding: 4px 10px;">Toggle</button>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.04); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+                    <div style="font-weight: 600; color: #F59E0B; margin-bottom: 4px;">📱 Install as Native App</div>
+                    <div style="color: #94A3B8; font-size: 11px;">In Chrome, tap the 3 dots and select <b>Add to Home screen</b> or <b>Install app</b> for full-screen standalone mode.</div>
+                </div>
+            </div>
+
+            <button onclick="toggleSettingsModal()" class="btn-primary" style="padding: 10px; border-radius: 12px; background: #10B981; color: #000; font-weight: 700; border: none; cursor: pointer; margin-top: 6px;">Save & Close</button>
+        </div>
+    </div>
+<script>
+
+    function toggleSettingsModal() {
+        const m = document.getElementById('settings-modal');
+        if (!m) return;
+        m.style.display = m.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    function triggerHelpAntigem() {
+        fetch('/api/antigem').catch(() => {});
+        setTimeout(() => {
+            window.location.href = 'intent://#Intent;package=ai.antigem;end';
+        }, 150);
+    }
+
+</script>
 </body>
 </html>

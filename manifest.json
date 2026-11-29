@@ -1,0 +1,17 @@
+{
+  "name": "A.T.L.A.S. OS",
+  "short_name": "ATLAS",
+  "start_url": "/hud",
+  "display": "standalone",
+  "background_color": "#06080F",
+  "theme_color": "#06080F",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

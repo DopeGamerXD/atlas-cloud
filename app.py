@@ -445,6 +445,24 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
                 self.wfile.write(b"A.T.L.A.S. Executive OS Active.")
                 return
         
+        
+        elif self.path in ('/manifest.json', '/templates/manifest.json'):
+            mf = BASE_DIR / 'manifest.json'
+            if mf.exists():
+                self._set_headers('application/manifest+json')
+                self.wfile.write(mf.read_bytes())
+                return
+        elif self.path == '/icon.png':
+            ic = BASE_DIR / 'icon.png'
+            if ic.exists():
+                self._set_headers('image/png')
+                self.wfile.write(ic.read_bytes())
+                return
+        elif self.path == '/api/antigem':
+            self._set_headers('application/json')
+            self.wfile.write(json.dumps({'ok': True, 'intent_url': 'intent://#Intent;package=ai.antigem;end'}).encode('utf-8'))
+            return
+
         elif self.path.startswith("/api/voice"):
             # Instant Assistant / Webhook endpoint: /api/voice?q=your+command&key=naman2026
             from urllib.parse import urlparse, parse_qs
