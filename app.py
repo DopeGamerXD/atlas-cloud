@@ -423,14 +423,32 @@ class AtlasCloudHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        if self.path in ("/", "/portal", "/index.html"):
+            portal_path = BASE_DIR / "templates" / "portal.html"
+            if portal_path.exists():
+                html = portal_path.read_text(encoding="utf-8")
+                self._set_headers("text/html")
+                self.wfile.write(html.encode("utf-8"))
+                return
+            elif INDEX_HTML_PATH.exists():
+                html = INDEX_HTML_PATH.read_text(encoding="utf-8")
+                self._set_headers("text/html")
+                self.wfile.write(html.encode("utf-8"))
+                return
+            else:
+                self._set_headers("text/plain")
+                self.wfile.write(b"Sovereign Capital Official Portal Active.")
+                return
+        elif self.path == "/hud":
             if INDEX_HTML_PATH.exists():
                 html = INDEX_HTML_PATH.read_text(encoding="utf-8")
                 self._set_headers("text/html")
                 self.wfile.write(html.encode("utf-8"))
+                return
             else:
                 self._set_headers("text/plain")
-                self.wfile.write(b"A.T.L.A.S. Cloud Core Active.")
+                self.wfile.write(b"A.T.L.A.S. Executive OS Active.")
+                return
         elif self.path == "/api/webauthn/register-options":
             self._set_headers("application/json", 200)
             challenge = secrets.token_urlsafe(32)
