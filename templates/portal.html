@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sovereign Capital — Wealth, Leverage & Mental Models</title>
+  <meta name="description" content="Sovereign Capital decodes the exact mental models, business frameworks, and ruthless discipline of the top 1% founders and investors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(18, 20, 29, 0.7);
+      --card-border: rgba(212, 175, 55, 0.2);
+      --gold: #d4af37;
+      --gold-light: #f7e089;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(26, 32, 44, 0.5) 0%, transparent 40%);
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
+    .logo-badge {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.25);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #1a1e29 0%, #0d0f14 100%);
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 40%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tagline {
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .bio {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      padding: 0 1rem;
+    }
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.4rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(10px);
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+      color: #fff;
+    }
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    footer {
+      font-size: 0.8rem;
+      color: #64748b;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-badge">SC</div>
+    <h1>SOVEREIGN CAPITAL</h1>
+    <div class="tagline">Wealth • Autonomy • Leverage</div>
+    <p class="bio">
+      Decoding the mental models, asymmetric leverage, and business frameworks used by the world's greatest builders and titans.
+    </p>
+
+    <div class="links-grid">
+      <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="link-card">
+        <div class="link-left">
+          <span>📺</span>
+          <span>Official YouTube Channel</span>
+        </div>
+        <span class="badge">Subscribe</span>
+      </a>
+
+      <a href="https://t.me/atlasai_agentt_bot" target="_blank" class="link-card">
+        <div class="link-left">
+          <span>🏛️</span>
+          <span>Sovereign Private Telegram</span>
+        </div>
+        <span class="badge">Exclusive</span>
+      </a>
+
+      <a href="mailto:contact@sovereigncapital.media" class="link-card">
+        <div class="link-left">
+          <span>💼</span>
+          <span>Partnerships & Sponsorships</span>
+        </div>
+        <span class="badge">Inquire</span>
+      </a>
+    </div>
+
+    <footer>
+      © 2026 Sovereign Capital Media. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
