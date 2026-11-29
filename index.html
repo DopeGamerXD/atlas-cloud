@@ -9,31 +9,31 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #06080F;
-            --surface-card: rgba(18, 24, 38, 0.42);
-            --surface-card-hover: rgba(26, 35, 56, 0.62);
-            --surface-elevated: rgba(15, 20, 32, 0.58);
-            --border-subtle: rgba(255, 255, 255, 0.12);
-            --border-focus: #10B981;
+            --bg-base: #000000;
+            --surface-card: rgba(255, 255, 255, 0.04);
+            --surface-card-hover: rgba(255, 255, 255, 0.07);
+            --surface-elevated: rgba(255, 255, 255, 0.06);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-focus: rgba(255, 255, 255, 0.25);
             
-            --glass-bg: rgba(13, 17, 28, 0.42);
-            --glass-card: rgba(18, 24, 38, 0.48);
-            --glass-border: rgba(255, 255, 255, 0.13);
-            --glass-specular: inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
-            --glass-blur: blur(28px) saturate(190%);
-            --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 35px rgba(16, 185, 129, 0.08);
+            --glass-bg: rgba(20, 20, 25, 0.65);
+            --glass-card: rgba(255, 255, 255, 0.045);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-specular: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+            --glass-blur: blur(40px) saturate(180%);
+            --glass-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
 
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
-            --text-muted: #64748B;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.65);
+            --text-muted: rgba(255, 255, 255, 0.38);
             
-            --accent-indigo: #6366F1;
-            --accent-glow: rgba(99, 102, 241, 0.25);
-            --emerald-positive: #10B981;
-            --emerald-glow: rgba(16, 185, 129, 0.25);
-            --rose-negative: #F43F5E;
-            --cyan-accent: #06B6D4;
-            --amber-accent: #F59E0B;
+            --accent-indigo: #0071E3; /* Apple Blue */
+            --accent-glow: rgba(0, 113, 227, 0.3);
+            --emerald-positive: #34C759; /* Apple Green */
+            --emerald-glow: rgba(52, 199, 89, 0.3);
+            --rose-negative: #FF3B30; /* Apple Red */
+            --cyan-accent: #5AC8FA;
+            --amber-accent: #FF9500;
         }
 
         * {
@@ -46,27 +46,28 @@
         body {
             background-color: var(--bg-base);
             color: var(--text-primary);
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
-                radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.04) 0%, transparent 40%);
+                radial-gradient(circle at 50% -10%, rgba(120, 120, 140, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
             background-attachment: fixed;
+            letter-spacing: -0.01em;
         }
 
-        /* Top Header */
+        /* Top Header - Apple Frosted Glass */
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            background: rgba(9, 10, 15, 0.82);
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 14px 20px;
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            background: rgba(18, 18, 22, 0.75);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -79,20 +80,22 @@
         }
 
         .brand-logo {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
-            font-size: 18px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            font-size: 15px;
+            color: #ffffff;
         }
 
         .brand-info h1 {
-            font-size: 16px;
-            font-weight: 700;
+            font-size: 15px;
+            font-weight: 600;
             letter-spacing: -0.02em;
             display: flex;
             align-items: center;
@@ -100,49 +103,58 @@
         }
 
         .brand-badge {
-            font-size: 10px;
-            font-weight: 700;
+            font-size: 9px;
+            font-weight: 600;
             text-transform: uppercase;
-            padding: 2px 6px;
-            border-radius: 6px;
-            background: rgba(99, 102, 241, 0.15);
-            color: #818cf8;
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            letter-spacing: 0.05em;
+            padding: 2px 7px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            letter-spacing: 0.06em;
         }
 
         .brand-sub {
             font-size: 11px;
             color: var(--text-muted);
-            letter-spacing: 0.01em;
+            letter-spacing: -0.01em;
         }
 
         .telemetry-pills {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .telemetry-pills::-webkit-scrollbar {
+            display: none;
         }
 
         .stat-pill {
             display: flex;
             align-items: center;
             gap: 5px;
-            background: var(--surface-card);
-            border: 1px solid var(--border-subtle);
-            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 4px 10px;
             border-radius: 20px;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-secondary);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            white-space: nowrap;
         }
 
         .status-dot {
-            width: 7px;
-            height: 7px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: var(--emerald-positive);
             box-shadow: 0 0 8px var(--emerald-positive);
-            animation: pulse-dot 2s infinite ease-in-out;
         }
 
         @keyframes pulse-dot {
@@ -153,10 +165,10 @@
         /* Container Layout */
         main {
             flex: 1;
-            max-width: 900px;
+            max-width: 800px;
             width: 100%;
             margin: 0 auto;
-            padding: 16px 16px 120px 16px;
+            padding: 16px 16px 140px 16px;
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -177,48 +189,52 @@
         }
 
         .kpi-card {
-            background: var(--surface-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
             padding: 12px 14px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            transition: all 0.2s ease;
+            gap: 3px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
         }
 
         .kpi-card:hover {
-            border-color: rgba(255, 255, 255, 0.15);
-            background: var(--surface-card-hover);
+            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-1px);
         }
 
         .kpi-label {
-            font-size: 10px;
+            font-size: 9px;
             text-transform: uppercase;
             font-weight: 600;
             color: var(--text-muted);
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
         }
 
         .kpi-val {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #ffffff;
         }
 
         .kpi-bar {
             width: 100%;
             height: 3px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.06);
             border-radius: 2px;
             overflow: hidden;
-            margin-top: 4px;
+            margin-top: 5px;
         }
 
         .kpi-bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            background: rgba(255, 255, 255, 0.6);
             border-radius: 2px;
             width: 88%;
             transition: width 0.4s ease;
@@ -228,19 +244,20 @@
         .chat-stream {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 16px;
             flex: 1;
         }
 
         .message-bubble {
             display: flex;
             flex-direction: column;
-            max-width: 90%;
-            border-radius: 16px;
+            max-width: 85%;
+            border-radius: 22px;
             padding: 14px 18px;
             line-height: 1.55;
-            font-size: 14px;
-            animation: fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 14.5px;
+            animation: fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
         }
 
         @keyframes fade-in {
@@ -250,19 +267,26 @@
 
         .message-user {
             align-self: flex-end;
-            background: #181926;
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            color: #f1f5f9;
-            border-bottom-right-radius: 4px;
+            background: linear-gradient(135deg, #0077ED 0%, #0062C4 100%);
+            border: none;
+            color: #ffffff;
+            border-bottom-right-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0, 113, 227, 0.35);
+        }
+
+        .message-user .msg-time {
+            color: rgba(255, 255, 255, 0.65);
         }
 
         .message-atlas {
             align-self: flex-start;
-            background: var(--surface-card);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
-            border-bottom-left-radius: 4px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            background: rgba(26, 26, 32, 0.65);
+            backdrop-filter: blur(40px) saturate(190%);
+            -webkit-backdrop-filter: blur(40px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #F5F5F7;
+            border-bottom-left-radius: 6px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.12);
         }
 
         .message-atlas pre {
@@ -306,23 +330,23 @@
 
         /* Hero Welcome Box */
         .welcome-hero {
-            background: linear-gradient(135deg, rgba(24, 25, 36, 0.95), rgba(18, 19, 26, 0.8));
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 22px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 24px;
+            padding: 28px 24px;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
         }
 
         .welcome-hero h2 {
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            background: linear-gradient(90deg, #ffffff, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            color: #ffffff;
         }
 
         .welcome-hero p {
@@ -339,23 +363,24 @@
         }
 
         .suggestion-btn {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 11px 14px;
             font-size: 12px;
+            font-weight: 500;
             color: var(--text-secondary);
             text-align: left;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .suggestion-btn:hover, .suggestion-btn:active {
-            background: rgba(99, 102, 241, 0.12);
-            border-color: rgba(99, 102, 241, 0.35);
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.18);
             color: #ffffff;
             transform: translateY(-1px);
         }
@@ -367,17 +392,17 @@
             left: 0;
             right: 0;
             z-index: 100;
-            padding: 0 16px 16px 16px;
-            background: linear-gradient(to top, rgba(9, 10, 15, 0.98) 60%, transparent 100%);
+            padding: 0 20px 24px 20px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 60%, transparent 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             pointer-events: none;
         }
 
         .quick-chips-scroll {
-            max-width: 900px;
+            max-width: 800px;
             width: 100%;
             display: flex;
             gap: 8px;
@@ -394,46 +419,48 @@
 
         .action-chip {
             white-space: nowrap;
-            background: rgba(24, 25, 36, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-subtle);
-            border-radius: 20px;
-            padding: 6px 14px;
+            background: rgba(30, 30, 36, 0.7);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 30px;
+            padding: 7px 16px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-secondary);
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
         }
 
         .action-chip:hover, .action-chip:active {
-            background: var(--accent-indigo);
-            border-color: var(--accent-indigo);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.25);
             color: #ffffff;
-            box-shadow: 0 4px 12px var(--accent-glow);
+            transform: translateY(-1px);
         }
 
         .input-dock {
-            max-width: 900px;
+            max-width: 800px;
             width: 100%;
-            background: rgba(20, 21, 30, 0.92);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 24px;
-            padding: 6px 8px 6px 14px;
+            background: rgba(30, 30, 35, 0.75);
+            backdrop-filter: blur(40px) saturate(190%);
+            -webkit-backdrop-filter: blur(40px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 36px;
+            padding: 8px 10px 8px 18px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            gap: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.18);
             pointer-events: auto;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .input-dock:focus-within {
-            border-color: var(--accent-indigo);
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(40, 40, 48, 0.85);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.25);
         }
 
         .input-dock input {
@@ -442,7 +469,7 @@
             border: none;
             outline: none;
             color: var(--text-primary);
-            font-size: 14px;
+            font-size: 15px;
             font-family: inherit;
         }
 
@@ -470,13 +497,14 @@
         }
 
         .icon-btn.send-btn {
-            background: var(--accent-indigo);
-            color: #ffffff;
-            box-shadow: 0 2px 10px var(--accent-glow);
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 4px 14px rgba(255, 255, 255, 0.25);
         }
 
         .icon-btn.send-btn:hover {
             transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.9);
         }
 
         .recording {
@@ -817,12 +845,9 @@
 
         /* Glassy Sidebar V20 */
         .glass-sidebar {
-            width: 260px;
-            background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border-right: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), var(--glass-specular);
+            width: 270px;
+            background: rgba(18, 18, 24, 0.96);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             flex-direction: column;
             padding: 20px 16px;
@@ -1033,14 +1058,21 @@
         }
 
         @media (max-width: 900px) {
+            .app-layout {
+                z-index: 201;
+            }
             .glass-sidebar {
                 position: fixed;
-                left: -270px;
+                left: -290px;
                 top: 0;
                 bottom: 0;
                 height: 100vh;
-                z-index: 200;
-                box-shadow: 20px 0 60px rgba(0,0,0,0.8);
+                z-index: 250;
+                background: #111218 !important;
+                border-right: 1px solid rgba(255, 255, 255, 0.12);
+                box-shadow: 25px 0 70px rgba(0, 0, 0, 0.95);
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
             }
             .glass-sidebar.open {
                 left: 0;
@@ -1054,9 +1086,8 @@
                 display: none;
                 position: fixed;
                 inset: 0;
-                background: rgba(0,0,0,0.6);
-                backdrop-filter: blur(4px);
-                z-index: 190;
+                background: rgba(0, 0, 0, 0.7);
+                z-index: 150;
             }
             .sidebar-backdrop.show {
                 display: block;
@@ -1218,9 +1249,9 @@
                 <span>ONLINE</span>
             </div>
             
-            <div class="stat-pill" id="wake-word-pill" onclick="toggleWakeWordListener()" style="cursor: pointer; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.08); transition: all 0.3s ease;" title="Click to toggle Wake Word ('Hey Atlas')">
+            <div class="stat-pill" id="wake-word-pill" onclick="toggleWakeWordListener()" style="cursor: pointer; border-color: rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.05); transition: all 0.3s ease;" title="Click to enable Wake Word ('Hey Atlas')">
                 <span id="wake-icon" style="font-size: 11px;">🎙️</span>
-                <span id="wake-status-txt" style="font-size: 10px; font-weight: 700; color: #10B981; letter-spacing: 0.04em;">HEY ATLAS: ON</span>
+                <span id="wake-status-txt" style="font-size: 10px; font-weight: 700; color: #94A3B8; letter-spacing: 0.04em;">HEY ATLAS: OFF</span>
             </div>
 
             <div class="stat-pill" id="pill-battery">
@@ -1704,28 +1735,37 @@
 
         // Push-to-Talk Voice
         
-        // --- Always-Listening Wake Word Engine ("Hey Atlas" / "Atlas") ---
-        let wakeWordActive = true;
+        // --- Debounced Wake Word Engine ("Hey Atlas" / "Atlas") ---
+        let wakeWordActive = false; // Off by default to prevent ambient audio feedback loops
         let wakeRecognition = null;
         let wakeRestartTimeout = null;
-        let isProcessingWakeSpeech = false;
+        let lastWakeTriggerTime = 0;
+        const WAKE_COOLDOWN_MS = 6000; // 6-second cooldown between trigger sounds
 
         function playWakeChime() {
+            const nowTime = Date.now();
+            if (nowTime - lastWakeTriggerTime < WAKE_COOLDOWN_MS) {
+                return; // Suppress continuous chime loops
+            }
+            lastWakeTriggerTime = nowTime;
+
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (ctx.state === 'suspended') {
+                    ctx.resume();
+                }
                 const now = ctx.currentTime;
-                // High-tech affirmative dual chime
                 const osc1 = ctx.createOscillator();
                 const gain1 = ctx.createGain();
                 osc1.type = 'sine';
                 osc1.frequency.setValueAtTime(587.33, now); // D5
-                osc1.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
-                gain1.gain.setValueAtTime(0.15, now);
-                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                osc1.frequency.exponentialRampToValueAtTime(880, now + 0.10); // A5
+                gain1.gain.setValueAtTime(0.12, now);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
                 osc1.connect(gain1);
                 gain1.connect(ctx.destination);
                 osc1.start(now);
-                osc1.stop(now + 0.28);
+                osc1.stop(now + 0.24);
             } catch (e) {
                 console.log('Audio chime error:', e);
             }
@@ -1738,9 +1778,13 @@
                 return;
             }
 
+            if (wakeRecognition) {
+                try { wakeRecognition.abort(); } catch(e) {}
+            }
+
             wakeRecognition = new SpeechRec();
             wakeRecognition.continuous = true;
-            wakeRecognition.interimResults = true;
+            wakeRecognition.interimResults = false; // ONLY process finalized speech results
             wakeRecognition.lang = 'en-US';
 
             wakeRecognition.onstart = () => {
@@ -1748,36 +1792,31 @@
             };
 
             wakeRecognition.onresult = (event) => {
-                for (let i = event.resultIndex; i < event.results.length; ++i) {
-                    const result = event.results[i];
-                    const transcript = result[0].transcript.trim().toLowerCase();
+                const lastIdx = event.results.length - 1;
+                if (lastIdx < 0) return;
+                const result = event.results[lastIdx];
+                if (!result.isFinal) return; // Strict: ignore partial ambient noise
 
-                    // Detect wake words: "hey atlas", "ok atlas", "atlas"
-                    const wakeMatch = transcript.match(/(?:hey|ok|okay)?\s*atlas/i);
+                const transcript = result[0].transcript.trim().toLowerCase();
+                const wakeMatch = transcript.match(/\b(?:hey\s+atlas|ok\s+atlas|okay\s+atlas|atlas)\b/i);
 
-                    if (wakeMatch) {
-                        const wakeIndex = wakeMatch.index + wakeMatch[0].length;
-                        let remainder = transcript.slice(wakeIndex).trim();
+                if (wakeMatch) {
+                    const wakeIndex = wakeMatch.index + wakeMatch[0].length;
+                    const remainder = transcript.slice(wakeIndex).replace(/^[,\s]+/, '').trim();
 
-                        // Visual & Audio confirmation
-                        playWakeChime();
-                        pulseWakeActive();
+                    playWakeChime();
+                    pulseWakeActive();
 
-                        if (result.isFinal || remainder.length > 3) {
-                            if (remainder) {
-                                input.value = remainder;
-                                submitCommand();
-                            } else {
-                                // Just "Atlas" invoked — prompt user
-                                showWakeBanner("Atlas listening... State your command, Naman.");
-                            }
-                        }
+                    if (remainder.length > 2) {
+                        input.value = remainder;
+                        submitCommand();
+                    } else {
+                        showWakeBanner("Atlas online. Speak your command, Naman.");
                     }
                 }
             };
 
             wakeRecognition.onerror = (e) => {
-                console.log('Wake recognition warning:', e.error);
                 if (e.error === 'not-allowed') {
                     updateWakeWordUI(false, "MIC BLOCKED");
                     wakeWordActive = false;
@@ -1785,38 +1824,35 @@
             };
 
             wakeRecognition.onend = () => {
-                // Auto-loop to keep listening in the background
                 if (wakeWordActive) {
                     clearTimeout(wakeRestartTimeout);
                     wakeRestartTimeout = setTimeout(() => {
-                        try {
-                            wakeRecognition.start();
-                        } catch (err) {}
-                    }, 400);
+                        if (wakeWordActive) {
+                            try { wakeRecognition.start(); } catch (err) {}
+                        }
+                    }, 800);
                 } else {
-                    updateWakeWordUI(false, "OFF");
+                    updateWakeWordUI(false, "HEY ATLAS: OFF");
                 }
             };
 
             try {
                 wakeRecognition.start();
             } catch (err) {
-                console.log('Initial wake start error:', err);
+                console.log('Wake start error:', err);
             }
         }
 
         function toggleWakeWordListener() {
             wakeWordActive = !wakeWordActive;
             if (wakeWordActive) {
-                if (!wakeRecognition) {
-                    initWakeWordListener();
-                } else {
-                    try { wakeRecognition.start(); } catch(e) {}
-                }
+                initWakeWordListener();
                 updateWakeWordUI(true, "HEY ATLAS: ON");
+                showWakeBanner("Wake word listening active ('Hey Atlas').");
             } else {
+                clearTimeout(wakeRestartTimeout);
                 if (wakeRecognition) {
-                    try { wakeRecognition.stop(); } catch(e) {}
+                    try { wakeRecognition.abort(); } catch(e) {}
                 }
                 updateWakeWordUI(false, "HEY ATLAS: OFF");
             }
@@ -1832,9 +1868,9 @@
                 txt.style.color = '#10B981';
                 txt.textContent = text;
             } else {
-                pill.style.borderColor = 'rgba(244, 63, 94, 0.3)';
-                pill.style.background = 'rgba(244, 63, 94, 0.08)';
-                txt.style.color = '#F43F5E';
+                pill.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+                pill.style.background = 'rgba(255, 255, 255, 0.05)';
+                txt.style.color = '#94A3B8';
                 txt.textContent = text;
             }
         }
@@ -1846,7 +1882,7 @@
                 pill.style.background = 'rgba(16, 185, 129, 0.3)';
                 setTimeout(() => {
                     pill.style.transform = 'scale(1)';
-                    pill.style.background = 'rgba(16, 185, 129, 0.12)';
+                    pill.style.background = wakeWordActive ? 'rgba(16, 185, 129, 0.12)' : 'rgba(255, 255, 255, 0.05)';
                 }, 400);
             }
         }
@@ -1869,12 +1905,6 @@
             stream.scrollTop = stream.scrollHeight;
             setTimeout(() => { banner.remove(); }, 3500);
         }
-
-        // Initialize wake word listener on page load
-        window.addEventListener('DOMContentLoaded', () => {
-            // Attempt auto-activation
-            setTimeout(initWakeWordListener, 800);
-        });
 
         let recognition = null;
         let isRecording = false;
