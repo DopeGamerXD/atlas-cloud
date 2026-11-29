@@ -92,12 +92,7 @@ def ask_gemini(prompt: str) -> str:
         f"Always answer with full awareness of today's live date and real-time context.\n"
     )
 
-    models = [
-        "gemini-3.5-flash-lite",
-        "gemini-2.5-flash",
-        "gemini-1.5-flash",
-        "gemini-2.0-flash"
-    ]
+    models = ["gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemma-4-26b-a4b-it"]
 
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
