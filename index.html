@@ -1,720 +1,1750 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sovereign Capital — Private Media House & Intelligence Network</title>
-  <meta name="description" content="An elite private media house and intelligence network for ambitious founders, operators, and wealth builders.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0d11;
-      --surface: #12161f;
-      --surface-elevated: #181d28;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-focus: #10b981;
-      --text-main: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.18);
-      --gold: #f59e0b;
-      --gold-glow: rgba(245, 158, 11, 0.15);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>A.T.L.A.S. // Executive Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #06080F;
+            --surface-card: rgba(18, 24, 38, 0.42);
+            --surface-card-hover: rgba(26, 35, 56, 0.62);
+            --surface-elevated: rgba(15, 20, 32, 0.58);
+            --border-subtle: rgba(255, 255, 255, 0.12);
+            --border-focus: #10B981;
+            
+            --glass-bg: rgba(13, 17, 28, 0.42);
+            --glass-card: rgba(18, 24, 38, 0.48);
+            --glass-border: rgba(255, 255, 255, 0.13);
+            --glass-specular: inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
+            --glass-blur: blur(28px) saturate(190%);
+            --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 35px rgba(16, 185, 129, 0.08);
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
-        radial-gradient(circle at 100% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
-    }
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            
+            --accent-indigo: #6366F1;
+            --accent-glow: rgba(99, 102, 241, 0.25);
+            --emerald-positive: #10B981;
+            --emerald-glow: rgba(16, 185, 129, 0.25);
+            --rose-negative: #F43F5E;
+            --cyan-accent: #06B6D4;
+            --amber-accent: #F59E0B;
+        }
 
-    /* Container */
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    /* Navbar */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 13, 17, 0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 0;
-    }
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
-    }
-    .logo-badge {
-      background: linear-gradient(135deg, var(--emerald), #059669);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 0.25rem 0.5rem;
-      border-radius: 6px;
-      box-shadow: 0 0 16px var(--emerald-glow);
-    }
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-    }
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: #fff; }
-    .btn-nav {
-      background: var(--surface-elevated);
-      color: #fff !important;
-      border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      font-weight: 600 !important;
-      transition: all 0.2s;
-    }
-    .btn-nav:hover {
-      border-color: var(--emerald);
-      box-shadow: 0 0 15px var(--emerald-glow);
-    }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.04) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
 
-    /* Hero */
-    .hero {
-      padding: 6rem 0 4rem;
-      text-align: center;
-    }
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 0.35rem 0.9rem;
-      border-radius: 100px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--emerald);
-      margin-bottom: 1.5rem;
-    }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-    }
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -1.5px;
-      margin-bottom: 1.25rem;
-      max-width: 900px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    h1 span {
-      background: linear-gradient(135deg, #fff 50%, var(--emerald) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-secondary);
-      max-width: 650px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--emerald);
-      color: #0b0d11;
-      padding: 0.85rem 1.75rem;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 4px 20px var(--emerald-glow);
-      transition: all 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.35);
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: #fff;
-      padding: 0.85rem 1.75rem;
-      border-radius: 10px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-      background: var(--surface-elevated);
-    }
+        /* Top Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(9, 10, 15, 0.82);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
 
-    /* Stats Bar */
-    .stats-bar {
-      margin: 3.5rem 0 5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem 2rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      text-align: center;
-    }
-    .stat-val {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .stat-lbl {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-top: 0.25rem;
-    }
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-    /* Section Header */
-    .section-head {
-      margin-bottom: 2.5rem;
-      text-align: center;
-    }
-    .section-head h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.5rem;
-    }
-    .section-head p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-    }
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+            font-size: 18px;
+        }
 
-    /* Video Showcase */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 6rem;
-    }
-    .video-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: all 0.25s;
-      display: flex;
-      flex-direction: column;
-    }
-    .video-card:hover {
-      border-color: rgba(16, 185, 129, 0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    }
-    .video-preview-box {
-      width: 100%;
-      height: 220px;
-      background: #06080b;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-size: cover;
-      background-position: center;
-    }
-    .play-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(16, 185, 129, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #0b0d11;
-      font-size: 1.2rem;
-      box-shadow: 0 0 20px var(--emerald-glow);
-    }
-    .video-info {
-      padding: 1.25rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .video-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--emerald);
-      letter-spacing: 0.5px;
-      margin-bottom: 0.5rem;
-    }
-    .video-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      line-height: 1.4;
-      margin-bottom: 1rem;
-    }
-    .video-link {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: color 0.2s;
-    }
-    .video-link:hover { color: var(--emerald); }
+        .brand-info h1 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
-    /* Vault / Affiliate Matrix */
-    .vault-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 3.5rem 2.5rem;
-      margin-bottom: 6rem;
-    }
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-      margin-top: 2.5rem;
-    }
-    .tool-card {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: all 0.2s;
-      text-decoration: none;
-      color: inherit;
-    }
-    .tool-card:hover {
-      border-color: var(--emerald);
-      transform: translateY(-2px);
-    }
-    .tool-icon {
-      font-size: 1.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .tool-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
-    .tool-desc {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      margin-bottom: 1rem;
-    }
-    .tool-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-    }
+        .brand-badge {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            letter-spacing: 0.05em;
+        }
 
-    /* About Section */
-    .about-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 3rem 2.5rem;
-      margin-bottom: 6rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-    @media (max-width: 768px) {
-      .about-card { grid-template-columns: 1fr; }
-    }
-    .about-text h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-    .about-text p {
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-    }
-    .about-pillars {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .pillar-item {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      padding: 1rem 1.25rem;
-      border-radius: 10px;
-    }
-    .pillar-title {
-      font-weight: 700;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .pillar-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.01em;
+        }
 
-    /* Contact Form */
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 3rem 2rem;
-      max-width: 650px;
-      margin: 0 auto 6rem;
-      text-align: center;
-    }
-    .contact-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-    .contact-card p {
-      color: var(--text-secondary);
-      margin-bottom: 2rem;
-    }
-    .form-group {
-      text-align: left;
-      margin-bottom: 1.25rem;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 0.35rem;
-    }
-    .form-input {
-      width: 100%;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .form-input:focus { border-color: var(--emerald); }
-    textarea.form-input { resize: vertical; min-height: 100px; }
+        .telemetry-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 3rem 0;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      text-align: center;
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin-bottom: 1rem;
-    }
-    .footer-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: #fff; }
-  </style>
+        .stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald-positive);
+            box-shadow: 0 0 8px var(--emerald-positive);
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        /* Container Layout */
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px 16px 120px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Tremor Style KPI Grid */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .kpi-row {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+        }
+
+        .kpi-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: var(--surface-card-hover);
+        }
+
+        .kpi-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+        }
+
+        .kpi-val {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        .kpi-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .kpi-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            border-radius: 2px;
+            width: 88%;
+            transition: width 0.4s ease;
+        }
+
+        /* Conversational Message Stream */
+        .chat-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .message-bubble {
+            display: flex;
+            flex-direction: column;
+            max-width: 90%;
+            border-radius: 16px;
+            padding: 14px 18px;
+            line-height: 1.55;
+            font-size: 14px;
+            animation: fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-user {
+            align-self: flex-end;
+            background: #181926;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            color: #f1f5f9;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-atlas {
+            align-self: flex-start;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .message-atlas pre {
+            background: #090a0f;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #38bdf8;
+        }
+
+        .message-atlas code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .message-atlas h3, .message-atlas h4 {
+            margin: 10px 0 4px 0;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .message-atlas ul, .message-atlas ol {
+            margin-left: 18px;
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            align-self: flex-end;
+        }
+
+        /* Hero Welcome Box */
+        .welcome-hero {
+            background: linear-gradient(135deg, rgba(24, 25, 36, 0.95), rgba(18, 19, 26, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-hero h2 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-hero p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .suggestion-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .suggestion-btn:hover, .suggestion-btn:active {
+            background: rgba(99, 102, 241, 0.12);
+            border-color: rgba(99, 102, 241, 0.35);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* Bottom Floating Bar & Command Dock */
+        .dock-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 0 16px 16px 16px;
+            background: linear-gradient(to top, rgba(9, 10, 15, 0.98) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .quick-chips-scroll {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            padding: 2px 0;
+            pointer-events: auto;
+        }
+
+        .quick-chips-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .action-chip {
+            white-space: nowrap;
+            background: rgba(24, 25, 36, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .action-chip:hover, .action-chip:active {
+            background: var(--accent-indigo);
+            border-color: var(--accent-indigo);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .input-dock {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(20, 21, 30, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 6px 8px 6px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            pointer-events: auto;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-dock:focus-within {
+            border-color: var(--accent-indigo);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
+        }
+
+        .input-dock input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .input-dock input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover, .icon-btn:active {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .icon-btn.send-btn {
+            background: var(--accent-indigo);
+            color: #ffffff;
+            box-shadow: 0 2px 10px var(--accent-glow);
+        }
+
+        .icon-btn.send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .recording {
+            background: var(--rose-negative) !important;
+            animation: pulse-mic 1s infinite alternate;
+        }
+
+        @keyframes pulse-mic {
+            from { box-shadow: 0 0 4px var(--rose-negative); }
+            to { box-shadow: 0 0 16px var(--rose-negative); }
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 10px 16px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            animation: typing 1.2s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        /* Biometric Clearance Lock Screen */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 9, 14, 0.95);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .auth-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .auth-card {
+            background: #111219;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            max-width: 390px;
+            width: 100%;
+            padding: 34px 24px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(99, 102, 241, 0.22);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .bio-scanner-btn {
+            position: relative;
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(17, 18, 25, 0.95) 70%);
+            border: 1.5px solid rgba(99, 102, 241, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 32px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 4px auto;
+        }
+
+        .bio-scanner-btn:hover, .bio-scanner-btn:active {
+            transform: scale(1.06);
+            border-color: rgba(99, 102, 241, 0.8);
+            box-shadow: 0 0 45px rgba(99, 102, 241, 0.55);
+        }
+
+        .bio-scanner-rings {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(99, 102, 241, 0.35);
+            animation: rotateRings 14s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotateRings {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bio-pulse-wave {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.5px solid rgba(99, 102, 241, 0.6);
+            animation: bioPulse 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bioPulse {
+            0% { transform: scale(0.92); opacity: 0.85; }
+            50% { transform: scale(1.35); opacity: 0.2; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+
+        .bio-fingerprint-svg {
+            width: 44px;
+            height: 44px;
+            color: #818CF8;
+            filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.7));
+            z-index: 2;
+        }
+
+        .auth-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #F8FAFC;
+            letter-spacing: -0.01em;
+            margin-top: 2px;
+        }
+
+        .auth-sub {
+            font-size: 13px;
+            color: #94A3B8;
+            line-height: 1.45;
+            max-width: 280px;
+            margin: -6px auto 4px auto;
+        }
+
+        .bio-primary-btn {
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+        }
+
+        .bio-primary-btn:hover {
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .auth-err {
+            font-size: 12px;
+            color: #F43F5E;
+            display: none;
+            font-weight: 500;
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.25);
+            padding: 8px 12px;
+            border-radius: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .auth-backup-section {
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 14px;
+            margin-top: 2px;
+        }
+
+        .backup-toggle-btn {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+            font-family: inherit;
+        }
+
+        .backup-toggle-btn:hover {
+            color: #F8FAFC;
+        }
+
+        .backup-drawer {
+            margin-top: 12px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .auth-input-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .auth-input {
+            width: 100%;
+            background: rgba(24, 25, 36, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 13px 16px;
+            color: #F8FAFC;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .auth-input:focus {
+            border-color: #6366F1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+        }
+
+        .auth-pass-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #F8FAFC;
+            border-radius: 14px;
+            padding: 11px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .auth-pass-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .auth-shake {
+            animation: authShake 0.4s ease;
+        }
+
+        @keyframes authShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+    
+        /* Glassmorphism V57 & V20 Overhaul */
+        body {
+            position: relative;
+            background: #06080F !important;
+            overflow-x: hidden;
+        }
+
+        /* Ambient glowing blur orbs behind the glassy panels */
+        .glass-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            animation: orb-float 14s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.12), transparent 70%);
+            top: -60px;
+            left: -80px;
+        }
+        .orb-2 {
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.24), rgba(168, 85, 247, 0.1), transparent 70%);
+            bottom: 10%;
+            right: -100px;
+            animation-duration: 18s;
+        }
+        .orb-3 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.08), transparent 70%);
+            top: 45%;
+            left: 20%;
+            animation-duration: 22s;
+        }
+
+        @keyframes orb-float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 20px) scale(1.08); }
+            100% { transform: translate(-20px, 35px) scale(0.95); }
+        }
+
+        /* Glassy App Shell Layout */
+        .app-layout {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Glassy Sidebar V20 */
+        .glass-sidebar {
+            width: 260px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), var(--glass-specular);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            z-index: 95;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sidebar-brand-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(16px);
+            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .sidebar-brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10B981, #06B6D4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .sidebar-brand-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-brand-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar-section-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0 8px;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .sidebar-nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .sidebar-nav-item:hover, .sidebar-nav-item.active {
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+        }
+
+        .sidebar-nav-item.active {
+            border-left: 3px solid #10B981;
+            color: #10B981;
+        }
+
+        .sidebar-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-badge {
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 1px 6px;
+            border-radius: 12px;
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Glass Content Stage */
+        .app-main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Overhaul existing cards to Glassy Dashboard V57 */
+        header {
+            background: var(--glass-bg) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            -webkit-backdrop-filter: var(--glass-blur) !important;
+            border-bottom: 1px solid var(--glass-border) !important;
+            box-shadow: var(--glass-shadow), var(--glass-specular) !important;
+            z-index: 90 !important;
+        }
+
+        .kpi-card {
+            background: var(--glass-card) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            -webkit-backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--glass-border) !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35), var(--glass-specular) !important;
+            border-radius: 16px !important;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px) !important;
+            border-color: rgba(16, 185, 129, 0.4) !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.45), 0 0 20px rgba(16, 185, 129, 0.15), var(--glass-specular) !important;
+        }
+
+        .chat-stream {
+            background: transparent !important;
+        }
+
+        .msg-assistant {
+            background: var(--glass-card) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            -webkit-backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid var(--glass-border) !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35), var(--glass-specular) !important;
+            border-radius: 18px !important;
+        }
+
+        .msg-user {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.18)) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(16, 185, 129, 0.4) !important;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .input-bar {
+            background: rgba(15, 20, 32, 0.65) !important;
+            backdrop-filter: var(--glass-blur) !important;
+            -webkit-backdrop-filter: var(--glass-blur) !important;
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), var(--glass-specular) !important;
+            border-radius: 20px !important;
+        }
+
+        .action-chip {
+            background: rgba(255, 255, 255, 0.05) !important;
+            backdrop-filter: blur(14px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.12) !important;
+        }
+
+        .action-chip:hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: rgba(16, 185, 129, 0.4) !important;
+            transform: translateY(-2px) !important;
+        }
+
+        /* Mobile drawer toggle for sidebar */
+        .sidebar-toggle-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: #fff;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .glass-sidebar {
+                position: fixed;
+                left: -270px;
+                top: 0;
+                bottom: 0;
+                height: 100vh;
+                z-index: 200;
+                box-shadow: 20px 0 60px rgba(0,0,0,0.8);
+            }
+            .glass-sidebar.open {
+                left: 0;
+            }
+            .sidebar-toggle-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .sidebar-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.6);
+                backdrop-filter: blur(4px);
+                z-index: 190;
+            }
+            .sidebar-backdrop.show {
+                display: block;
+            }
+        }
+
+    </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="logo">
-        <span class="logo-badge">SC</span>
-        <span>SOVEREIGN CAPITAL</span>
-      </a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#showcase">Content</a>
-        <a href="#vault">Curated Vault</a>
-        <a href="#contact" class="btn-nav">Partner With Us</a>
-      </div>
-    </div>
-  </nav>
+    <!-- Security Lock Screen Overlay -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card" id="auth-card">
+            <!-- Pulsing Biometric Hero -->
+            <div class="bio-scanner-btn" id="bio-scanner-btn" onclick="triggerBiometricUnlock()" title="Touch to authenticate">
+                <div class="bio-pulse-wave"></div>
+                <div class="bio-scanner-rings"></div>
+                <svg class="bio-fingerprint-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                    <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                    <path d="M2 12a10 10 0 0 1 18-6"/>
+                    <path d="M2 16h.01"/>
+                    <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                    <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                    <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                </svg>
+            </div>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="badge-pill">
-        <span class="pulse-dot"></span>
-        <span>Autonomous Intelligence & Media Network</span>
-      </div>
-      <h1>The Operating System for <span>Asymmetric Wealth</span></h1>
-      <p>
-        An elite private media house and intelligence network. We decode the exact mental models, business frameworks, and ruthless discipline of the world’s top 1% builders and titans.
-      </p>
-      <div class="hero-cta">
-        <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="btn-primary">
-          Watch on YouTube
-        </a>
-        <a href="https://t.me/atlasai_agentt_bot" target="_blank" class="btn-secondary">
-          Join VIP Intelligence Telegram
-        </a>
-      </div>
+            <div class="auth-title">A.T.L.A.S. // BIOMETRIC PASS</div>
+            <div class="auth-sub" id="bio-status-text">Touch fingerprint sensor to unlock executive workspace.</div>
 
-      <!-- Stats Bar -->
-      <div class="stats-bar">
-        <div>
-          <div class="stat-val">300k+</div>
-          <div class="stat-lbl">Monthly Impressions</div>
-        </div>
-        <div>
-          <div class="stat-val">100%</div>
-          <div class="stat-lbl">High-Signal & Fluff-Free</div>
-        </div>
-        <div>
-          <div class="stat-val">Top 1%</div>
-          <div class="stat-lbl">Founder & Investor Insights</div>
-        </div>
-        <div>
-          <div class="stat-val">24/7</div>
-          <div class="stat-lbl">Autonomous Operation</div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <!-- Main One-Touch Biometric Button -->
+            <button class="bio-primary-btn" id="bio-main-btn" onclick="triggerBiometricUnlock()">
+                <span>👆</span>
+                <span id="bio-btn-label">Touch Fingerprint to Unlock</span>
+            </button>
 
-  <!-- Content Showcase -->
-  <section id="showcase" class="container">
-    <div class="section-head">
-      <h2>Recent Executive Briefs</h2>
-      <p>High-retention breakdowns of high-stakes negotiations, deal structures, and wealth psychology.</p>
+            <div id="auth-error-msg" class="auth-err"></div>
+
+            <!-- Collapsible Master Passkey Backup Drawer -->
+            <div class="auth-backup-section">
+                <button type="button" class="backup-toggle-btn" onclick="toggleBackupDrawer()">
+                    <span id="backup-caret">▸</span>
+                    <span>Use Master Passkey instead</span>
+                </button>
+                <div id="backup-drawer" class="backup-drawer">
+                    <div class="auth-input-wrap">
+                        <input type="password" id="auth-passkey-input" class="auth-input" placeholder="Enter Master Passkey..." autocomplete="current-password">
+                    </div>
+                    <button class="auth-pass-btn" onclick="submitAuth()">
+                        <span>Unlock with Passkey</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="showcase-grid">
-      <!-- Card 1 -->
-      <div class="video-card">
-        <div class="video-preview-box" style="background: radial-gradient(circle, #1a2233 0%, #0c1017 100%);">
-          <div class="play-btn">▶</div>
-        </div>
-        <div class="video-info">
-          <div>
-            <div class="video-tag">Wealth Framework</div>
-            <div class="video-title">Warren Buffett’s Brutal Career Truth: Why Effort Without Leverage Keeps You Broke</div>
-          </div>
-          <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
-            Watch Short →
-          </a>
-        </div>
-      </div>
 
-      <!-- Card 2 -->
-      <div class="video-card">
-        <div class="video-preview-box" style="background: radial-gradient(circle, #241d2d 0%, #0e0a14 100%);">
-          <div class="play-btn">▶</div>
-        </div>
-        <div class="video-info">
-          <div>
-            <div class="video-tag">Psychology of Scale</div>
-            <div class="video-title">Why Easy Goals Are A Trap: How Elite Operators Set Asymmetric Targets</div>
-          </div>
-          <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
-            Watch Short →
-          </a>
-        </div>
-      </div>
+    <!-- Glass Ambient Background Glow Orbs -->
+    <div class="glass-orb orb-1"></div>
+    <div class="glass-orb orb-2"></div>
+    <div class="glass-orb orb-3"></div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleGlassSidebar()"></div>
 
-      <!-- Card 3 -->
-      <div class="video-card">
-        <div class="video-preview-box" style="background: radial-gradient(circle, #13271f 0%, #08120e 100%);">
-          <div class="play-btn">▶</div>
+    <div class="app-layout">
+        <!-- Glassy Sidebar V20 -->
+        <aside class="glass-sidebar" id="glass-sidebar">
+            <div class="sidebar-brand-card">
+                <div class="sidebar-brand-icon">⚡</div>
+                <div>
+                    <div class="sidebar-brand-title">A.T.L.A.S. OS</div>
+                    <div class="sidebar-brand-sub">Executive Core</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section-title">Navigation</div>
+            <nav class="sidebar-nav">
+                <a class="sidebar-nav-item active" href="javascript:void(0)" onclick="selectNav('dashboard')">
+                    <div class="sidebar-item-left">
+                        <span>📊</span>
+                        <span>Dashboard</span>
+                    </div>
+                    <span class="sidebar-badge">V57</span>
+                </a>
+                <a class="sidebar-nav-item" href="javascript:void(0)" onclick="sendQuickCommand('status')">
+                    <div class="sidebar-item-left">
+                        <span>⚡</span>
+                        <span>Telemetry</span>
+                    </div>
+                </a>
+                <a class="sidebar-nav-item" href="javascript:void(0)" onclick="sendQuickCommand('shorts status')">
+                    <div class="sidebar-item-left">
+                        <span>🎬</span>
+                        <span>Shorts Engine</span>
+                    </div>
+                    <span class="sidebar-badge">Active</span>
+                </a>
+                <a class="sidebar-nav-item" href="https://sovereign-capital-media.github.io/" target="_blank">
+                    <div class="sidebar-item-left">
+                        <span>🌐</span>
+                        <span>Media Site</span>
+                    </div>
+                    <span>↗</span>
+                </a>
+                <a class="sidebar-nav-item" href="https://www.youtube.com/@sovereign_capitall" target="_blank">
+                    <div class="sidebar-item-left">
+                        <span>▶️</span>
+                        <span>YouTube</span>
+                    </div>
+                    <span>↗</span>
+                </a>
+                <a class="sidebar-nav-item" href="https://t.me/atlasai_agentt_bot" target="_blank">
+                    <div class="sidebar-item-left">
+                        <span>✈️</span>
+                        <span>Telegram Bot</span>
+                    </div>
+                    <span>↗</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-section-title">Security & Session</div>
+                <button class="sidebar-nav-item" onclick="lockSession()" style="width: 100%; text-align: left; color: #F43F5E;">
+                    <div class="sidebar-item-left">
+                        <span>🔒</span>
+                        <span>Lock HUD</span>
+                    </div>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Stage -->
+        <div class="app-main-content">
+
+    <!-- Header -->
+    <header>
+        
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <button class="sidebar-toggle-btn" onclick="toggleGlassSidebar()" title="Toggle Sidebar">☰</button>
+
+        <div class="brand-area">
+            <div class="brand-logo">⚡</div>
+            <div class="brand-info">
+                <h1>A.T.L.A.S. <span class="brand-badge">PRO</span></h1>
+                <div class="brand-sub">Autonomous Executive OS</div>
+            </div>
         </div>
-        <div class="video-info">
-          <div>
-            <div class="video-tag">Boring Business Empires</div>
-            <div class="video-title">Why Unsexy Monopolies Make Millions: The Main Street Cash Flow Blueprint</div>
-          </div>
-          <a href="https://www.youtube.com/@sovereign_capitall" target="_blank" class="video-link">
-            Watch Short →
-          </a>
         </div>
-      </div>
+
+        <div class="telemetry-pills">
+            <div class="stat-pill" id="pill-clock" style="border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.1);">
+                <span id="live-clock" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #F8FAFC;">--:--:--</span>
+            </div>
+            <div class="stat-pill">
+                <div class="status-dot"></div>
+                <span>ONLINE</span>
+            </div>
+            <div class="stat-pill" id="pill-battery">
+                <span>⚡</span>
+                <span id="txt-battery">100% CLOUD</span>
+            </div>
+            <button class="stat-pill" onclick="lockSession()" style="cursor: pointer; border-color: rgba(244,63,94,0.3); background: rgba(244,63,94,0.08); color: #F43F5E; font-size: 11px; font-family: inherit;" title="Lock Workspace">
+                <span>🔒</span>
+                <span>LOCK</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- KPI Dashboard (Tremor Style) -->
+        <section class="kpi-row">
+            <div class="kpi-card">
+                <span class="kpi-label">Power Core</span>
+                <span class="kpi-val" id="val-battery">88%</span>
+                <div class="kpi-bar"><div class="kpi-bar-fill" id="bar-battery" style="width: 88%;"></div></div>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Thermal State</span>
+                <span class="kpi-val" id="val-temp">33°C</span>
+                <div class="kpi-bar"><div class="kpi-bar-fill" style="width: 35%; background: var(--cyan-accent);"></div></div>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Storage Capacity</span>
+                <span class="kpi-val" id="val-storage">97%</span>
+                <div class="kpi-bar"><div class="kpi-bar-fill" style="width: 97%; background: var(--amber-accent);"></div></div>
+            </div>
+        </section>
+
+        <!-- Conversational Stream -->
+        <section class="chat-stream" id="chat-stream">
+            <!-- Welcome Hero -->
+            <div class="welcome-hero" id="welcome-hero">
+                <h2>Welcome back, Naman.</h2>
+                <p>A.T.L.A.S. neural architecture is online and synchronized. Real-time telemetry, APK forge, market intel, and autonomous workflows are standing by.</p>
+                <div class="suggestion-grid">
+                    <button class="suggestion-btn" onclick="sendQuick('Executive briefing')">Executive Briefing</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/founder Enterprise AI Copilot')">Founder Audit</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/offer Indian Restaurant Catering')">Grand Slam Offer</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/ticker NVDA')">Market Intelligence</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/wealth')">Wealth Ledger</button>
+                    <button class="suggestion-btn" onclick="sendQuick('/cfo Cloud Ghost Kitchen')">CFO Stress-Test</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </div>
+    </main>
+
+    <!-- Bottom Dock -->
+    <div class="dock-container">
+        <!-- Quick Action Chips -->
+        <div class="quick-chips-scroll">
+            <div class="action-chip" onclick="sendQuick('Executive briefing')">Morning Briefing</div>
+            <div class="action-chip" onclick="sendQuick('/ticker BTC')">BTC Market</div>
+            <div class="action-chip" onclick="sendQuick('/ticker NVDA')">NVDA Market</div>
+            <div class="action-chip" onclick="sendQuick('/founder')">Founder Board</div>
+            <div class="action-chip" onclick="sendQuick('/offer')">Hormozi Offer</div>
+            <div class="action-chip" onclick="sendQuick('/pricing')">Pricing Ladder</div>
+            <div class="action-chip" onclick="sendQuick('/cfo')">CFO Unit Economics</div>
+            <div class="action-chip" onclick="sendQuick('/panel')">Consumer Panel</div>
+            <div class="action-chip" onclick="sendQuick('/wealth')">Wealth Ledger</div>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="input-dock">
+            <button class="icon-btn" id="mic-btn" onclick="toggleVoice()" title="Push to talk">🎙️</button>
+            <input type="text" id="cmd-input" placeholder="Ask Atlas, run command, or /craft an app..." autocomplete="off">
+            <button class="icon-btn send-btn" id="send-btn" onclick="submitCommand()" title="Send">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
     </div>
-  </section>
 
-  <!-- Curated Vault (Affiliate Hub) -->
-  <section id="vault" class="container">
-    <div class="vault-section">
-      <div class="section-head">
-        <h2>The Sovereign Curated Vault</h2>
-        <p>The institutional software stack and toolkits recommended by our research analysts.</p>
-      </div>
+    <script>
 
-      <div class="tools-grid">
-        <a href="https://skool.com" target="_blank" class="tool-card">
-          <div class="tool-icon">🏛️</div>
-          <div class="tool-name">Skool Communities</div>
-          <div class="tool-desc">The high-retention infrastructure used by titans to monetize recurring digital communities.</div>
-          <span class="tool-badge">Essential Foundation</span>
-        </a>
+        // Authentication & Session Management
+        let authToken = localStorage.getItem('atlas_auth_token') || '';
 
-        <a href="https://notion.so" target="_blank" class="tool-card">
-          <div class="tool-icon">⚡</div>
-          <div class="tool-name">Notion Business OS</div>
-          <div class="tool-desc">Centralized knowledge systems, company wikis, and high-leverage operating dashboards.</div>
-          <span class="tool-badge">Productivity Standard</span>
-        </a>
+        function getAuthHeaders() {
+            const h = { 'Content-Type': 'application/json' };
+            if (authToken) h['Authorization'] = 'Bearer ' + authToken;
+            return h;
+        }
 
-        <a href="https://make.com" target="_blank" class="tool-card">
-          <div class="tool-icon">🤖</div>
-          <div class="tool-name">Make.com Automation</div>
-          <div class="tool-desc">Zero-code workflow orchestration replacing expensive agency retainers with autonomous AI pipelines.</div>
-          <span class="tool-badge">Scale & Leverage</span>
-        </a>
+        // Buffer <-> Base64URL Conversion Helpers for WebAuthn
+        function base64urlToBuffer(base64url) {
+            let base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4) {
+                base64 += '=';
+            }
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
 
-        <a href="https://tradingview.com" target="_blank" class="tool-card">
-          <div class="tool-icon">📈</div>
-          <div class="tool-name">TradingView Advanced</div>
-          <div class="tool-desc">Institutional-grade market charting and macro analysis software for modern allocators.</div>
-          <span class="tool-badge">Market Analysis</span>
-        </a>
-      </div>
-    </div>
-  </section>
+        function bufferToBase64url(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
 
-  <!-- About Section -->
-  <section id="about" class="container">
-    <div class="about-card">
-      <div class="about-text">
-        <h3>Institutional Discipline. Ruthless Execution.</h3>
-        <p>
-          Sovereign Capital was formed as a decentralized intelligence house to distill complex corporate playbooks into rapid, actionable frameworks for modern founders.
-        </p>
-        <p>
-          We reject surface-level hustle culture. Instead, we dissect balance sheets, asymmetric bets, and cognitive resilience from titans who built 8 and 9-figure enterprises from first principles.
-        </p>
-      </div>
-      <div class="about-pillars">
-        <div class="pillar-item">
-          <div class="pillar-title">🎯 The 1% Standard</div>
-          <div class="pillar-desc">Only high-signal tactics that withstand market cycles and competitive pressure.</div>
-        </div>
-        <div class="pillar-item">
-          <div class="pillar-title">⏳ Total Autonomy</div>
-          <div class="pillar-desc">Real wealth is the freedom to control your calendar, mind, and balance sheet.</div>
-        </div>
-        <div class="pillar-item">
-          <div class="pillar-title">⚙️ Asymmetric Leverage</div>
-          <div class="pillar-desc">Using software, media, and capital to produce outsized enterprise returns.</div>
-        </div>
-      </div>
-    </div>
-  </section>
+        function toggleBackupDrawer() {
+            const drawer = document.getElementById('backup-drawer');
+            const caret = document.getElementById('backup-caret');
+            if (drawer.style.display === 'flex') {
+                drawer.style.display = 'none';
+                caret.textContent = '▸';
+            } else {
+                drawer.style.display = 'flex';
+                caret.textContent = '▾';
+                document.getElementById('auth-passkey-input').focus();
+            }
+        }
 
-  <!-- Partner / Sponsor Form -->
-  <section id="contact" class="container">
-    <div class="contact-card">
-      <h2>Partner With Sovereign Capital</h2>
-      <p>For brand sponsorships, syndicate inquiries, or distribution licensing.</p>
+        function showBackupDrawer() {
+            const drawer = document.getElementById('backup-drawer');
+            const caret = document.getElementById('backup-caret');
+            drawer.style.display = 'flex';
+            caret.textContent = '▾';
+        }
 
-      <form onsubmit="event.preventDefault(); alert('Inquiry received. The Sovereign Capital editorial team will review and respond within 24 hours.');">
-        <div class="form-group">
-          <label>Full Name / Company</label>
-          <input type="text" class="form-input" placeholder="e.g. Atlas Ventures" required>
-        </div>
-        <div class="form-group">
-          <label>Work Email</label>
-          <input type="email" class="form-input" placeholder="founder@company.com" required>
-        </div>
-        <div class="form-group">
-          <label>Inquiry Type</label>
-          <select class="form-input">
-            <option>Brand Sponsorship / Integration</option>
-            <option>Content Syndication Licensing</option>
-            <option>Affiliate & Strategic Partnership</option>
-            <option>General Media Inquiry</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Proposal / Message</label>
-          <textarea class="form-input" placeholder="Briefly describe your brand and proposal..." required></textarea>
-        </div>
-        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">
-          Submit Inquiry
-        </button>
-      </form>
-    </div>
-  </section>
+        async function submitAuth() {
+            const input = document.getElementById('auth-passkey-input');
+            const passkey = input.value.trim();
+            const errEl = document.getElementById('auth-error-msg');
+            const cardEl = document.getElementById('auth-card');
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#showcase">Content</a>
-        <a href="#vault">Curated Vault</a>
-        <a href="https://www.youtube.com/@sovereign_capitall" target="_blank">YouTube</a>
-        <a href="https://t.me/atlasai_agentt_bot" target="_blank">Telegram</a>
-      </div>
-      <p>© 2026 Sovereign Capital Media. All rights reserved. Registered private digital publication.</p>
-    </div>
-  </footer>
+            if (!passkey) return;
 
+            try {
+                const res = await fetch('/api/auth', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ passkey })
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    authToken = data.token;
+                    localStorage.setItem('atlas_auth_token', authToken);
+                    unlockUI();
+                    updateTelemetry();
+                } else {
+                    errEl.textContent = data.error || 'Invalid master passkey. Access denied.';
+                    errEl.style.display = 'block';
+                    cardEl.classList.add('auth-shake');
+                    setTimeout(() => cardEl.classList.remove('auth-shake'), 400);
+                }
+            } catch (e) {
+                errEl.textContent = 'Server connection error.';
+                errEl.style.display = 'block';
+            }
+        }
+
+        function unlockUI() {
+            const overlay = document.getElementById('auth-overlay');
+            overlay.classList.add('hidden');
+            const errEl = document.getElementById('auth-error-msg');
+            errEl.style.display = 'none';
+            document.getElementById('auth-passkey-input').value = '';
+            const statusEl = document.getElementById('bio-status-text');
+            if (statusEl) statusEl.textContent = 'Touch fingerprint sensor to unlock executive workspace.';
+        }
+
+        
+    function toggleGlassSidebar() {
+        const sb = document.getElementById('glass-sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        if (sb) sb.classList.toggle('open');
+        if (backdrop) backdrop.classList.toggle('show');
+    }
+    function selectNav(id) {
+        if (window.innerWidth <= 900) {
+            toggleGlassSidebar();
+        }
+    }
+
+    function lockSession() {
+            authToken = '';
+            localStorage.removeItem('atlas_auth_token');
+            const overlay = document.getElementById('auth-overlay');
+            overlay.classList.remove('hidden');
+            const errEl = document.getElementById('auth-error-msg');
+            errEl.style.display = 'none';
+        }
+
+        async function triggerBiometricUnlock() {
+            const errEl = document.getElementById('auth-error-msg');
+            const statusEl = document.getElementById('bio-status-text');
+            const cardEl = document.getElementById('auth-card');
+            const btnLabel = document.getElementById('bio-btn-label');
+            errEl.style.display = 'none';
+
+            if (!window.PublicKeyCredential) {
+                showBackupDrawer();
+                errEl.textContent = 'Device does not support biometrics. Please use Master Passkey.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            try {
+                statusEl.textContent = 'Connecting to biometric core...';
+                const optRes = await fetch('/api/webauthn/login-options');
+                if (!optRes.ok) throw new Error('Security core unavailable');
+                const optData = await optRes.json();
+
+                // If no passkey registered yet on server, create and register it now
+                if (!optData.has_registered) {
+                    statusEl.textContent = 'Touch fingerprint sensor to set up Biometric Pass...';
+                    if (btnLabel) btnLabel.textContent = 'Touch Sensor to Register';
+
+                    const regRes = await fetch('/api/webauthn/register-options');
+                    const regData = await regRes.json();
+
+                    const createOpts = {
+                        publicKey: {
+                            challenge: base64urlToBuffer(regData.challenge),
+                            rp: {
+                                name: "A.T.L.A.S. Executive OS",
+                                id: window.location.hostname
+                            },
+                            user: {
+                                id: new TextEncoder().encode("naman_operator"),
+                                name: "naman@atlas",
+                                displayName: "Naman"
+                            },
+                            pubKeyCredParams: [
+                                { alg: -7, type: "public-key" },
+                                { alg: -257, type: "public-key" }
+                            ],
+                            authenticatorSelection: {
+                                authenticatorAttachment: "platform",
+                                userVerification: "required",
+                                residentKey: "preferred"
+                            },
+                            timeout: 60000
+                        }
+                    };
+
+                    const cred = await navigator.credentials.create(createOpts);
+                    if (!cred) throw new Error('Biometric setup was cancelled');
+
+                    const regVerify = await fetch('/api/webauthn/register-verify', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            id: cred.id,
+                            rawId: bufferToBase64url(cred.rawId),
+                            type: cred.type
+                        })
+                    });
+
+                    const vData = await regVerify.json();
+                    if (vData.ok && vData.token) {
+                        authToken = vData.token;
+                        localStorage.setItem('atlas_auth_token', authToken);
+                        unlockUI();
+                        updateTelemetry();
+                        return;
+                    } else {
+                        throw new Error(vData.error || 'Registration failed');
+                    }
+                }
+
+                // Normal Login Verification
+                statusEl.textContent = 'Touch fingerprint sensor now...';
+                if (btnLabel) btnLabel.textContent = 'Touch Fingerprint Sensor';
+
+                const getOpts = {
+                    publicKey: {
+                        challenge: base64urlToBuffer(optData.challenge),
+                        rpId: window.location.hostname,
+                        userVerification: "required",
+                        timeout: 60000
+                    }
+                };
+
+                if (optData.allowCredentials && optData.allowCredentials.length > 0) {
+                    getOpts.publicKey.allowCredentials = optData.allowCredentials.map(c => ({
+                        id: base64urlToBuffer(c.id),
+                        type: 'public-key'
+                    }));
+                }
+
+                const assertion = await navigator.credentials.get(getOpts);
+                if (!assertion) throw new Error('Biometric verification cancelled');
+
+                const loginVerify = await fetch('/api/webauthn/login-verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: assertion.id,
+                        rawId: bufferToBase64url(assertion.rawId),
+                        type: assertion.type
+                    })
+                });
+
+                const verifyData = await loginVerify.json();
+                if (verifyData.ok && verifyData.token) {
+                    authToken = verifyData.token;
+                    localStorage.setItem('atlas_auth_token', authToken);
+                    unlockUI();
+                    updateTelemetry();
+                } else {
+                    throw new Error(verifyData.error || 'Biometric pass rejected');
+                }
+
+            } catch (err) {
+                console.warn('WebAuthn Error:', err);
+                statusEl.textContent = 'Touch fingerprint sensor to unlock executive workspace.';
+                if (btnLabel) btnLabel.textContent = 'Touch Fingerprint to Unlock';
+
+                if (err.name === 'NotAllowedError') {
+                    errEl.textContent = 'Biometric request dismissed. Tap again or use Master Passkey.';
+                } else {
+                    errEl.textContent = err.message || 'Biometric verification failed.';
+                }
+                errEl.style.display = 'block';
+                cardEl.classList.add('auth-shake');
+                setTimeout(() => cardEl.classList.remove('auth-shake'), 400);
+            }
+        }
+
+        document.getElementById('auth-passkey-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitAuth();
+        });
+
+        // Initial Auth Verification
+        (async function checkAuthOnBoot() {
+            if (authToken) {
+                try {
+                    const res = await fetch('/api/status', {
+                        headers: { 'Authorization': 'Bearer ' + authToken }
+                    });
+                    if (res.ok) {
+                        unlockUI();
+                        return;
+                    }
+                } catch (e) {}
+            }
+            document.getElementById('auth-overlay').classList.remove('hidden');
+        })();
+
+        const input = document.getElementById('cmd-input');
+        const chatStream = document.getElementById('chat-stream');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const welcomeHero = document.getElementById('welcome-hero');
+
+        // Enter key to send
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitCommand();
+        });
+
+        function sendQuick(cmd) {
+            input.value = cmd;
+            submitCommand();
+        }
+
+        async function submitCommand() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Hide welcome hero on first message
+            if (welcomeHero) welcomeHero.style.display = 'none';
+
+            addMessage(text, 'user');
+            input.value = '';
+            showTyping(true);
+
+            try {
+                const res = await fetch('/api/command', {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ command: text })
+                });
+                if (res.status === 401) {
+                    showTyping(false);
+                    lockSession();
+                    return;
+                }
+                const data = await res.json();
+                showTyping(false);
+                addMessage(data.response || 'Action completed, sir.', 'atlas');
+            } catch (err) {
+                showTyping(false);
+                addMessage('Connection error with Atlas core: ' + err, 'atlas');
+            }
+        }
+
+        function addMessage(content, sender) {
+            const bubble = document.createElement('div');
+            bubble.className = `message-bubble message-${sender}`;
+            
+            if (sender === 'atlas') {
+                // Format basic markdown elements
+                let formatted = escapeHtml(content)
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    .replace(/\n/g, '<br>');
+                bubble.innerHTML = formatted;
+            } else {
+                bubble.textContent = content;
+            }
+
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'msg-time';
+            const now = new Date();
+            timeSpan.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            bubble.appendChild(timeSpan);
+
+            chatStream.appendChild(bubble);
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function showTyping(show) {
+            typingIndicator.style.display = show ? 'flex' : 'none';
+            if (show) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Telemetry Poller
+        async function updateTelemetry() {
+            try {
+                const res = await fetch('/api/status', { headers: getAuthHeaders() });
+                if (res.status === 401) {
+                    lockSession();
+                    return;
+                }
+                const data = await res.json();
+                
+                if (data.battery_pct !== undefined) {
+                    const rawBp = String(data.battery_pct);
+                    const bpDisplay = rawBp.includes('%') ? rawBp : rawBp + '%';
+                    document.getElementById('txt-battery').textContent = bpDisplay;
+                    document.getElementById('val-battery').textContent = bpDisplay;
+                    document.getElementById('bar-battery').style.width = '100%';
+                }
+                if (data.temperature !== undefined) {
+                    const numTemp = typeof data.temperature === 'number' ? data.temperature : (parseFloat(data.temperature) || 24);
+                    document.getElementById('val-temp').textContent = Math.round(numTemp) + '°C';
+                }
+                if (data.storage_pct !== undefined) {
+                    document.getElementById('val-storage').textContent = data.storage_pct;
+                }
+            } catch (e) {}
+        }
+        function updateLiveClock() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const clockEl = document.getElementById('live-clock');
+            if (clockEl) clockEl.textContent = timeStr;
+        }
+        setInterval(updateLiveClock, 1000);
+        updateLiveClock();
+
+        setInterval(updateTelemetry, 8000);
+        updateTelemetry();
+
+        // Push-to-Talk Voice
+        let recognition = null;
+        let isRecording = false;
+
+        function toggleVoice() {
+            const micBtn = document.getElementById('mic-btn');
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRec) {
+                alert('Browser speech recognition not supported. You can speak into Telegram instead!');
+                return;
+            }
+
+            if (!recognition) {
+                recognition = new SpeechRec();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                recognition.onstart = () => {
+                    isRecording = true;
+                    micBtn.classList.add('recording');
+                };
+
+                recognition.onresult = (e) => {
+                    const transcript = e.results[0][0].transcript;
+                    input.value = transcript;
+                    submitCommand();
+                };
+
+                recognition.onerror = () => {
+                    isRecording = false;
+                    micBtn.classList.remove('recording');
+                };
+
+                recognition.onend = () => {
+                    isRecording = false;
+                    micBtn.classList.remove('recording');
+                };
+            }
+
+            if (!isRecording) {
+                recognition.start();
+            } else {
+                recognition.stop();
+            }
+        }
+    </script>
+    </div><!-- /.app-main-content -->
+    </div><!-- /.app-layout -->
 </body>
 </html>
