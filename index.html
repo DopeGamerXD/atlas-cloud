@@ -1217,6 +1217,12 @@
                 <div class="status-dot"></div>
                 <span>ONLINE</span>
             </div>
+            
+            <div class="stat-pill" id="wake-word-pill" onclick="toggleWakeWordListener()" style="cursor: pointer; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.08); transition: all 0.3s ease;" title="Click to toggle Wake Word ('Hey Atlas')">
+                <span id="wake-icon" style="font-size: 11px;">🎙️</span>
+                <span id="wake-status-txt" style="font-size: 10px; font-weight: 700; color: #10B981; letter-spacing: 0.04em;">HEY ATLAS: ON</span>
+            </div>
+
             <div class="stat-pill" id="pill-battery">
                 <span>⚡</span>
                 <span id="txt-battery">100% CLOUD</span>
@@ -1697,6 +1703,179 @@
         updateTelemetry();
 
         // Push-to-Talk Voice
+        
+        // --- Always-Listening Wake Word Engine ("Hey Atlas" / "Atlas") ---
+        let wakeWordActive = true;
+        let wakeRecognition = null;
+        let wakeRestartTimeout = null;
+        let isProcessingWakeSpeech = false;
+
+        function playWakeChime() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = ctx.currentTime;
+                // High-tech affirmative dual chime
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(587.33, now); // D5
+                osc1.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
+                gain1.gain.setValueAtTime(0.15, now);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                osc1.connect(gain1);
+                gain1.connect(ctx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.28);
+            } catch (e) {
+                console.log('Audio chime error:', e);
+            }
+        }
+
+        function initWakeWordListener() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                updateWakeWordUI(false, "NOT SUPPORTED");
+                return;
+            }
+
+            wakeRecognition = new SpeechRec();
+            wakeRecognition.continuous = true;
+            wakeRecognition.interimResults = true;
+            wakeRecognition.lang = 'en-US';
+
+            wakeRecognition.onstart = () => {
+                updateWakeWordUI(true, "LISTENING...");
+            };
+
+            wakeRecognition.onresult = (event) => {
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    const result = event.results[i];
+                    const transcript = result[0].transcript.trim().toLowerCase();
+
+                    // Detect wake words: "hey atlas", "ok atlas", "atlas"
+                    const wakeMatch = transcript.match(/(?:hey|ok|okay)?\s*atlas/i);
+
+                    if (wakeMatch) {
+                        const wakeIndex = wakeMatch.index + wakeMatch[0].length;
+                        let remainder = transcript.slice(wakeIndex).trim();
+
+                        // Visual & Audio confirmation
+                        playWakeChime();
+                        pulseWakeActive();
+
+                        if (result.isFinal || remainder.length > 3) {
+                            if (remainder) {
+                                input.value = remainder;
+                                submitCommand();
+                            } else {
+                                // Just "Atlas" invoked — prompt user
+                                showWakeBanner("Atlas listening... State your command, Naman.");
+                            }
+                        }
+                    }
+                }
+            };
+
+            wakeRecognition.onerror = (e) => {
+                console.log('Wake recognition warning:', e.error);
+                if (e.error === 'not-allowed') {
+                    updateWakeWordUI(false, "MIC BLOCKED");
+                    wakeWordActive = false;
+                }
+            };
+
+            wakeRecognition.onend = () => {
+                // Auto-loop to keep listening in the background
+                if (wakeWordActive) {
+                    clearTimeout(wakeRestartTimeout);
+                    wakeRestartTimeout = setTimeout(() => {
+                        try {
+                            wakeRecognition.start();
+                        } catch (err) {}
+                    }, 400);
+                } else {
+                    updateWakeWordUI(false, "OFF");
+                }
+            };
+
+            try {
+                wakeRecognition.start();
+            } catch (err) {
+                console.log('Initial wake start error:', err);
+            }
+        }
+
+        function toggleWakeWordListener() {
+            wakeWordActive = !wakeWordActive;
+            if (wakeWordActive) {
+                if (!wakeRecognition) {
+                    initWakeWordListener();
+                } else {
+                    try { wakeRecognition.start(); } catch(e) {}
+                }
+                updateWakeWordUI(true, "HEY ATLAS: ON");
+            } else {
+                if (wakeRecognition) {
+                    try { wakeRecognition.stop(); } catch(e) {}
+                }
+                updateWakeWordUI(false, "HEY ATLAS: OFF");
+            }
+        }
+
+        function updateWakeWordUI(active, text) {
+            const pill = document.getElementById('wake-word-pill');
+            const txt = document.getElementById('wake-status-txt');
+            if (!pill || !txt) return;
+            if (active) {
+                pill.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+                pill.style.background = 'rgba(16, 185, 129, 0.12)';
+                txt.style.color = '#10B981';
+                txt.textContent = text;
+            } else {
+                pill.style.borderColor = 'rgba(244, 63, 94, 0.3)';
+                pill.style.background = 'rgba(244, 63, 94, 0.08)';
+                txt.style.color = '#F43F5E';
+                txt.textContent = text;
+            }
+        }
+
+        function pulseWakeActive() {
+            const pill = document.getElementById('wake-word-pill');
+            if (pill) {
+                pill.style.transform = 'scale(1.08)';
+                pill.style.background = 'rgba(16, 185, 129, 0.3)';
+                setTimeout(() => {
+                    pill.style.transform = 'scale(1)';
+                    pill.style.background = 'rgba(16, 185, 129, 0.12)';
+                }, 400);
+            }
+        }
+
+        function showWakeBanner(msg) {
+            const stream = document.getElementById('chat-stream');
+            if (!stream) return;
+            const banner = document.createElement('div');
+            banner.style.padding = '8px 14px';
+            banner.style.margin = '4px 0';
+            banner.style.borderRadius = '12px';
+            banner.style.background = 'rgba(16, 185, 129, 0.15)';
+            banner.style.border = '1px solid rgba(16, 185, 129, 0.3)';
+            banner.style.color = '#10B981';
+            banner.style.fontSize = '12px';
+            banner.style.fontWeight = '600';
+            banner.style.animation = 'fade-in 0.3s ease';
+            banner.textContent = '⚡ ' + msg;
+            stream.appendChild(banner);
+            stream.scrollTop = stream.scrollHeight;
+            setTimeout(() => { banner.remove(); }, 3500);
+        }
+
+        // Initialize wake word listener on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Attempt auto-activation
+            setTimeout(initWakeWordListener, 800);
+        });
+
         let recognition = null;
         let isRecording = false;
 
