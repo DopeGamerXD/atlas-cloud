@@ -174,6 +174,19 @@ def execute_command(cmd: str) -> str:
 
     lower = clean.lower()
 
+    
+    # Natural Language Intent Routing (No Slash Commands Required)
+    import atlas_intent_router
+    intent, intent_arg = atlas_intent_router.detect_autonomous_intent(clean)
+    if intent == "ruflo":
+        import atlas_ruflo_orchestrator
+        return atlas_ruflo_orchestrator.execute_ruflo_swarm(intent_arg)
+    elif intent == "swarm":
+        import atlas_agent_swarm
+        return atlas_agent_swarm.swarm_execute(intent_arg)
+    elif intent == "briefing":
+        return generate_live_executive_briefing()
+
     # 0. Live Briefing & Time Queries
     if any(k in lower for k in ["executive briefing", "morning briefing", "briefing", "/briefing"]):
         return generate_live_executive_briefing()
